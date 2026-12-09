@@ -57,7 +57,15 @@
     const Cp2 = 1 / (Math.PI * ((1 - nu1 ** 2) / E1 + (1 - nu2 ** 2) / E2));
     return Math.sqrt(Cp2 * Ft * curv / (b * Math.cos(a)));
   }
-  const M = { involutePoint, gearGeometry, minTeethNoUndercut, workingPressureAngle, contactRatio, rackContactRatio, lewisY, lewisStress, hertzContactStress, inv };
+  /** 跨齒距 W（跨 k 齒量測），外齒輪：W = m cosα [π(k−0.5) + z invα] + 2xm sinα */
+  function spanMeasurement({ m, z, alphaDeg = 20, x = 0 }) {
+    const a = rad(alphaDeg);
+    const k = Math.max(2, Math.round(z * alphaDeg / 180 + 0.5));
+    return { k, W: m * Math.cos(a) * (Math.PI * (k - 0.5) + z * inv(a)) + 2 * x * m * Math.sin(a) };
+  }
+  /** AGMA 通體硬化鋼 Grade 1 容許應力（Shigley Fig. 14-2、14-5）：St 彎曲、Sc 接觸，MPa；10⁷ 次、99% 可靠度 */
+  function agmaAllowable(HB) { return { St: 0.533 * HB + 88.3, Sc: 2.22 * HB + 200 }; }
+  const M = { spanMeasurement, agmaAllowable, involutePoint, gearGeometry, minTeethNoUndercut, workingPressureAngle, contactRatio, rackContactRatio, lewisY, lewisStress, hertzContactStress, inv };
   (root.SDK = root.SDK || {}).gear = M;
   if (typeof module !== 'undefined') module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

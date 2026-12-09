@@ -89,3 +89,17 @@ test('jointLoadShare kb=1 kc=4 → 0.2', () => near(bolt.jointLoadShare(1, 4), 0
 test('rackTravel m=2 z=15 per 360° = 94.25 mm', () => near(steer.rackTravel(2, 15, 360), 94.25, 0.01));
 test('ackermannInner outer 20° L=1530 t=1200 → 26.99°', () => near(steer.ackermannInner(20, 1530, 1200), 26.99, 0.01));
 test('freePlayDeg 0.1 mm backlash on Ø30 pinion → 0.382°', () => near(steer.freePlayDeg(0.1, 30), 0.382, 1e-3));
+
+// ---- 第 4 章例題與追加函式 ----
+test('spanMeasurement m=2 z=20 α=20 x=0 → k=3, W≈15.321 mm', () => {
+  const r = gear.spanMeasurement({ m: 2, z: 20, alphaDeg: 20, x: 0 });
+  assert.strictEqual(r.k, 3); near(r.W, 15.321, 0.002);
+});
+test('agmaAllowable through-hardened grade 1: HB250 → St 221.55, Sc 755 MPa', () => {
+  const a = gear.agmaAllowable(250); near(a.St, 221.55, 0.01); near(a.Sc, 755, 0.01);
+});
+test('chapter 4 worked example: T=65 N·m, m=2.5, z=14, b=20 → Ft 3714 N, σ 268 MPa', () => {
+  const Ft = 2 * 65 * 1000 / (2.5 * 14);
+  near(Ft, 3714.3, 0.1);
+  near(gear.lewisStress({ Ft, b: 20, m: 2.5, Y: gear.lewisY(14) }), 268.2, 0.1);
+});

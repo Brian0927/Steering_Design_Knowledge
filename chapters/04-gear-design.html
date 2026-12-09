@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04. 齒輪設計與強度｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="4">
+<main><article class="content">
+<p class="chapter-meta">第 4 章</p>
+<h1>齒輪設計與強度<span class="en">Gear Design & Strength</span></h1>
+<p class="lead">這一章把齒輪從「看得懂」推進到「算得出來」：給定駕駛扭矩，怎麼決定模數、齒數、齒寬、材料與熱處理，會不會斷齒、會不會點蝕，以及圖面上要標什麼。</p>
+
+<section class="concept">
+<h2 id="flow">設計流程</h2>
+<div class="box note">
+<div class="box-title">齒輪齒條設計流程（建議順序）</div>
+<ol>
+<li><b>需求</b>：最大輪角 → 齒條行程；想要的方向盤轉角 → C-factor（mm/rev）</li>
+<li><b>幾何</b>：C-factor = π m z → 選 m、z 的組合（z ≥ 14 左右，或計畫變位）</li>
+<li><b>負載</b>：設計扭矩 T（第 1 章）→ 切向力 \(F_t = 2T/d\)</li>
+<li><b>彎曲強度</b>：Lewis → AGMA/ISO 修正 → 安全係數</li>
+<li><b>接觸強度</b>：Hertz → 決定齒面硬度與熱處理</li>
+<li><b>檢查</b>：根切、接觸比、齒頂變尖、齒根到軸孔壁厚</li>
+<li><b>精度與量測</b>：選精度等級、背隙、跨齒距或銷子量測值</li>
+<li><b>出圖</b>：齒輪資料表、熱處理、表面粗糙度、基準與跳動（第 8 章）</li>
+</ol>
+</div>
+<p>注意第 2 步和第 4、5 步會互相牽動：模數變大強度變好，但 C-factor 也變大；想保持 C-factor 就得減少齒數，又可能根切。這就是為什麼要反覆迭代，也是第 3 個互動圖存在的原因。</p>
+</section>
+
+<section class="concept">
+<h2 id="bending">齒根彎曲：Lewis 方程式</h2>
+<p>1892 年 Wilfred Lewis 把齒看成懸臂樑：力 \(F_t\) 加在齒頂，危險截面在齒根。他在齒形內畫一個與齒根相切的拋物線（等強度樑），得到只跟齒形有關的無因次數 \(Y\)（Lewis 齒形因數）。</p>
+<div class="box formula">
+<div class="box-title">Lewis 彎曲應力</div>
+$$ \sigma = \frac{F_t}{b\,m\,Y}, \qquad F_t = \frac{2T}{d} = \frac{2T}{mz} $$
+<div class="where">\(F_t\)：切向力 [N]；\(b\)：齒寬 [mm]；\(m\)：模數 [mm]；\(Y\)：Lewis 齒形因數（20° 全齒深，查表，z=14 時 0.277，z=20 時 0.322）；\(T\)：扭矩 [N·mm]。條件：力作用在齒頂、只有一對齒承載（保守）、未含動態與應力集中。</div>
+<div class="src">來源：Shigley 11e Eq. (14-3) 與 Table 14-2。</div>
+</div>
+<div data-widget="lewisCalc"></div>
+<h3 id="agma">從 Lewis 到 AGMA / ISO 6336</h3>
+<p>實際設計用 AGMA 2101（公制）或 ISO 6336，它們在 Lewis 的基礎上乘上一串修正係數：</p>
+$$ \sigma_F = \frac{F_t}{b\,m}\,\frac{K_o K_v K_s K_H K_B}{Y_J} \quad\le\quad \frac{S_t\,Y_N}{S_F\,Y_\theta\,Y_Z} $$
+<table>
+<tr><th>係數</th><th>意義</th><th>轉向齒輪的典型處理</th></tr>
+<tr><td>\(K_o\) 過負荷</td><td>衝擊與負載不確定</td><td>撞路緣、駕駛猛打方向：用量測或保守的設計扭矩代替</td></tr>
+<tr><td>\(K_v\) 動態</td><td>節圓速度造成的動態負載</td><td>轉向速度很低，≈ 1</td></tr>
+<tr><td>\(K_s\) 尺寸</td><td>大尺寸材料不均</td><td>小模數 ≈ 1</td></tr>
+<tr><td>\(K_H\) 負載分布</td><td>齒寬方向受力不均（軸撓曲、對位誤差）</td><td>小齒輪懸臂時偏大，建議跨式支撐</td></tr>
+<tr><td>\(K_B\) 輪緣厚度</td><td>齒輪本體太薄</td><td>齒根到孔的壁厚 ≥ 1.2 倍齒高以上可取 1</td></tr>
+<tr><td>\(Y_J\) 幾何因數</td><td>含齒根應力集中與負載分擔</td><td>查 AGMA 908 圖表</td></tr>
+<tr><td>\(Y_N\) 壽命係數</td><td>循環次數少時容許值提高</td><td>轉向大扭矩次數遠少於 10⁷，可 &gt; 1（要有依據）</td></tr>
+</table>
+<p>容許應力 \(S_t\)、\(S_c\) 與材料硬度有關。對通體硬化鋼（AGMA Grade 1）：</p>
+<div class="box formula">
+$$ S_t = 0.533\,H_B + 88.3\ \text{MPa}, \qquad S_c = 2.22\,H_B + 200\ \text{MPa} $$
+<div class="where">\(H_B\)：布氏硬度。條件：10⁷ 次、99% 可靠度。例：HB 250 → \(S_t\) = 221.6 MPa、\(S_c\) = 755 MPa。</div>
+<div class="src">來源：Shigley 11e Fig. 14-2、14-5（AGMA 2001-D04）。</div>
+</div>
+</section>
+
+<section class="concept">
+<h2 id="contact">齒面接觸：Hertz 應力與點蝕</h2>
+<p>齒面是兩個曲面在「線」上接觸，接觸區只有零點幾 mm 寬，局部壓力很高。反覆受壓會在表面下產生疲勞裂紋，最後剝落成小坑（點蝕）。因為最大剪應力在表面下方，<b>硬化層要夠深</b>。</p>
+<div class="box formula">
+<div class="box-title">節點處的 Hertz 接觸應力（正齒輪）</div>
+$$ \sigma_H = \sqrt{\frac{F_t}{\pi\,b\cos\alpha}\cdot\frac{\dfrac{1}{\rho_1}+\dfrac{1}{\rho_2}}{\dfrac{1-\nu_1^2}{E_1}+\dfrac{1-\nu_2^2}{E_2}}}, \qquad \rho_i = \frac{d_i\sin\alpha}{2} $$
+<div class="where">\(\rho\)：節點處齒面曲率半徑；齒條 \(\rho_2 \to \infty\)；\(E, \nu\)：彈性模數與蒲松比。條件：節點處、單對齒接觸、未含係數。</div>
+<div class="src">來源：Shigley 11e Eq. (14-14)。</div>
+</div>
+<div data-widget="hertzCalc"></div>
+</section>
+
+<section class="concept">
+<h2 id="select">選模數：彎曲與接觸一起看</h2>
+<div data-widget="moduleSelector"></div>
+<h3 id="example">例題：齒條用小齒輪</h3>
+<p><b>已知（假設值，請換成你們的數據）</b>：設計扭矩 \(T\) = 65 N·m（第 1 章：每手 250 N、方向盤半徑 130 mm）；z = 14；b = 20 mm；材料 SCM440 調質 HB 300。</p>
+<ol>
+<li>先試 m = 2：\(d\) = 28 mm，\(F_t\) = 2×65000/28 = 4643 N，\(\sigma\) = 4643/(20×2×0.277) = 419 MPa。容許 \(S_t\) = 0.533×300+88.3 = 248 MPa → 不夠。</li>
+<li>改 m = 2.5：\(d\) = 35 mm，\(F_t\) = 3714 N，\(\sigma\) = 3714/(20×2.5×0.277) = <b>268 MPa</b>。若有依據取 \(Y_N\) = 1.3，容許 = 248×1.3 = 322 MPa，SF ≈ 1.2。</li>
+<li>接觸（對鋼齒條）：\(\sigma_H\) ≈ <b>1091 MPa</b>。HB 300 調質的 \(S_c\)×1.3 = 1126 MPa，SF ≈ 1.03 → 偏低，建議小齒輪與齒條齒面高週波硬化。</li>
+<li>C-factor = π×2.5×14 = 110 mm/rev。若最大齒條行程 ±30 mm，方向盤約轉 ±98°。</li>
+</ol>
+<p>結論：這個扭矩下，<b>接觸強度通常比彎曲強度更早成為限制</b>，所以齒面硬化幾乎是必要的。數字可以拿上面的互動圖驗證。</p>
+</section>
+
+<section class="concept">
+<h2 id="shift">變位（profile shift）</h2>
+<p>加工時把齒條刀具往外（正變位 \(x&gt;0\)）或往內（負變位）移動 \(xm\)，齒形仍是同一條漸開線，只是用了離基圓更遠或更近的一段。用途：</p>
+<ul>
+<li><b>避免根切</b>：少齒數時用正變位，\(x_{min} = 1 - \tfrac{z}{2}\sin^2\alpha\)。</li>
+<li><b>平衡強度</b>：小齒輪正變位、大齒輪負變位（\(x_1 + x_2 = 0\)），中心距不變，小齒輪齒根變粗。</li>
+<li><b>湊中心距</b>：\(x_1 + x_2 \ne 0\) 時中心距與嚙合壓力角改變（用 inv 函數計算）。</li>
+</ul>
+<p>副作用：正變位過大會讓齒頂變尖（齒頂厚建議 ≥ 0.25m–0.4m），接觸比也會下降。用下面的模擬器把 z₁ 調到 10，再把 x₁ 往上拉，看根切警告消失、齒頂變尖警告出現。</p>
+<div data-widget="gearMesh"></div>
+</section>
+
+<section class="concept">
+<h2 id="spec">精度、量測與出圖</h2>
+<div class="box formula">
+<div class="box-title">跨齒距（span measurement, Wildhaber）</div>
+$$ W = m\cos\alpha\left[\pi\left(k-\tfrac12\right) + z\,\operatorname{inv}\alpha\right] + 2xm\sin\alpha,\qquad k \approx \frac{z\alpha}{180^\circ} + 0.5 $$
+<div class="where">用盤式分厘卡跨 \(k\) 齒量測，直接反映齒厚。例：m=2、z=20、α=20°、x=0 → k=3、W=15.321 mm。圖面上寫 W 的上下限來控制背隙。</div>
+<div class="src">來源：ISO 21771；KHK Gear Technical Reference。</div>
+</div>
+<p><b>精度等級</b>：ISO 1328-1（新版 1–11 級）或 JIS B 1702（舊 N 級）、AGMA 2015。等級越小越精密也越貴。轉向齒輪一般取中等精度（例如 ISO 7–8 級附近），由加工方式決定：滾齒約 8–9 級、研磨可到 5 級以下（概略值，依廠商能力）。</p>
+<p><b>圖面上的齒輪資料表</b>至少要有：模數 m、齒數 z、壓力角 α、齒形（標準全齒深）、變位係數 x、螺旋角與方向（若有）、精度等級與標準、跨齒距 W 與跨齒數 k（或銷徑與 M 值）、配對齒輪圖號、熱處理與硬度、硬化層深度。</p>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>設計扭矩有來源（量測或明確假設）</li>
+<li>彎曲與接觸都檢查過，安全係數與壽命係數有依據</li>
+<li>b/m 約 8–16，小齒輪支撐方式不造成嚴重偏載</li>
+<li>無根切或已變位；齒頂不變尖；接觸比足夠</li>
+<li>熱處理（調質、高週波、滲碳、氮化）與硬化層深度已指定</li>
+<li>圖面有完整齒輪資料表與量測值</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>只算彎曲、忘記接觸；鋁齒條用一季就點蝕、背隙變大。</li>
+<li>把降伏強度直接當齒輪容許應力，忽略疲勞與應力集中。</li>
+<li>用 Lewis 的 Y 值套到螺旋齒輪而沒換成當量齒數。</li>
+<li>出圖只畫齒形、沒有齒輪資料表，加工廠無法報價或做錯。</li>
+<li>熱處理後才發現變形，沒有預留研磨量或沒有指定熱處理前後的加工順序。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=J1i29j43trM" target="_blank" rel="noopener">LEWIS BENDING STRESS at the Teeth of a Gear</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=JvxiYSDcFsU" target="_blank" rel="noopener">Lecture 26 Lewis Bending Stress in Gears</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=0e1jE2cAe9g" target="_blank" rel="noopener">Lecture 27b Gear Tooth Contact Stress</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=TftOx_B1n2M" target="_blank" rel="noopener">Involute Gears 2: Undercut and Profile Shift</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=wsKFVU3X8I8" target="_blank" rel="noopener">Calculation of involute gears（中心距、變位、壓力角）</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://khkgears.us/media/izojpong/gear_guide1.pdf" target="_blank" rel="noopener">KHK Gear Guide（PDF，含齒輪強度與精度）</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Contact_mechanics" target="_blank" rel="noopener">Wikipedia：Contact mechanics（Hertz）</a><span class="tag">英文</span></li>
+<li>書：Shigley's Mechanical Engineering Design, Ch. 14 Spur and Helical Gears；標準：ISO 6336-1～6、AGMA 2101-D04</li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/gear.js"></script>
+<script src="../assets/js/lib/steer.js"></script>
+<script src="../assets/js/widgets/gearprofile.js"></script>
+<script src="../assets/js/widgets/ch02.js"></script>
+<script src="../assets/js/widgets/ch04.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
