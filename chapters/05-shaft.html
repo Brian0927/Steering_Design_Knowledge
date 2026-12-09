@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05. 軸設計｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="5">
+<main><article class="content">
+<p class="chapter-meta">第 5 章</p>
+<h1>軸設計<span class="en">Shaft Design</span></h1>
+<p class="lead">轉向柱、小齒輪軸、萬向節中間軸都是「軸」。軸的工作是把扭矩從一端送到另一端，同時被齒輪力、軸承反力拉彎。這一章教你畫出軸的負載圖、算出最危險的位置，並理解應力集中、疲勞、剛性與軸轂連接。</p>
+
+<section class="concept">
+<h2 id="model">先定義模型：軸、支撐與力</h2>
+<p>分析任何軸之前，先寫下四件事（這也是看任何結構分析結果的前提）：</p>
+<ol>
+<li><b>座標與方向</b>：軸向為 x，徑向為 y、z；扭矩方向用右手定則。</li>
+<li><b>支撐（邊界條件）</b>：軸承當作簡支點（只擋徑向，或一個擋軸向）。兩個軸承之間叫「跨式」，力在軸承外側叫「懸臂」。</li>
+<li><b>外力</b>：齒輪力分解成切向 \(F_t\)（產生扭矩）、徑向 \(F_r = F_t\tan\alpha\)（把齒輪推開）、軸向 \(F_a\)（斜齒、傘齒才有）。下座還有壓塊推力。</li>
+<li><b>扭矩路徑</b>：從輸入端（方向盤側）一路到齒輪；齒輪之後的軸段沒有扭矩。</li>
+</ol>
+<div data-widget="shaftLoads"></div>
+<p>把 a 拉到超過 L 就是懸臂：彎矩最大的地方移到軸承 B，而且軸承 A 的反力反向。這就是為什麼小齒輪最好「兩邊都有軸承」。</p>
+</section>
+
+<section class="concept">
+<h2 id="stress">應力公式</h2>
+<div class="box formula">
+<div class="box-title">圓軸的彎曲、扭轉與組合應力</div>
+$$ \sigma_b = \frac{32M}{\pi d^3}\cdot\frac{1}{1-(d_i/d)^4},\qquad \tau = \frac{16T}{\pi d^3}\cdot\frac{1}{1-(d_i/d)^4},\qquad \sigma' = \sqrt{\sigma_b^2 + 3\tau^2} $$
+<div class="where">\(M\)：彎矩；\(T\)：扭矩；\(d, d_i\)：外徑、內徑；\(\sigma'\)：von Mises 等效應力。條件：線彈性、圓截面、最外層纖維。純扭轉時降伏剪應力 ≈ \(S_y/\sqrt3\)。</div>
+<div class="src">來源：Hibbeler, <i>Mechanics of Materials</i>；Shigley 11e §3-12、§5-5。</div>
+</div>
+<details class="prereq"><summary>先備知識：極慣性矩 J 與截面模數</summary>
+<p>實心圓：\(J = \pi d^4/32\)，扭轉 \(\tau = Tr/J\)；彎曲用 \(I = J/2\)，\(\sigma = Mc/I\)。空心管把 \(d^4\) 換成 \(d^4 - d_i^4\)。材料離中心越遠，對 \(J\) 貢獻越大，所以空心管效率高。</p>
+</details>
+</section>
+
+<section class="concept">
+<h2 id="kt">應力集中與疲勞</h2>
+<p>軸肩、鍵槽、扣環溝、橫孔都會讓局部應力比名義應力高好幾倍。靜態下延性材料會局部降伏而重新分配，問題不大；但<b>反覆負載下，裂紋就從這些地方開始</b>。</p>
+<div data-widget="ktCurve"></div>
+<div class="box formula">
+<div class="box-title">疲勞：修正後的耐久限與 Goodman 線</div>
+$$ S_e = k_a k_b k_c k_d k_e\, S_e',\quad S_e' \approx 0.5\,S_{ut}\ (\text{鋼},\ S_{ut}\le1400\text{ MPa}) \qquad \frac{K_f\sigma_a}{S_e} + \frac{K_f\sigma_m}{S_{ut}} = \frac1n $$
+<div class="where">\(k_a\)～\(k_e\)：表面、尺寸、負載型式、溫度、可靠度修正（Marin 係數）；\(K_f = 1 + q(K_t-1)\)：疲勞應力集中係數，\(q\) 為缺口敏感度；\(\sigma_a, \sigma_m\)：交變與平均應力。鋁合金沒有明確耐久限，要用指定壽命的疲勞強度。</div>
+<div class="src">來源：Shigley 11e Ch. 6。</div>
+</div>
+<p>轉向的負載是「左右來回」：扭矩在 ±T 之間變化，平均值接近 0，屬於完全反覆負載。賽季總轉向次數可以用「每圈彎道數 × 圈數 × 測試天數」估算，通常在 10⁵～10⁶ 次量級（依車隊而定，請自行估算）。</p>
+</section>
+
+<section class="concept">
+<h2 id="stiff">剛性：扭轉角與「過度變形」</h2>
+<p>FS 規則 T 2.8.4 除了 7° 自由間隙，也要求轉向在駕駛出力下<b>不得有過度變形</b>。轉向柱的扭轉、管件與接頭的彈性，都會讓方向盤轉了車輪沒跟上。</p>
+<div class="box formula">
+$$ \theta = \frac{TL}{GJ}\cdot\frac{180^\circ}{\pi} $$
+<div class="where">\(G\)：剪力模數（鋼約 80 GPa、鋁約 26–27 GPa、鈦約 44 GPa）；\(L\)：長度。</div>
+</div>
+<div data-widget="twistCalc"></div>
+<p>觀察：把材料從 4130 換成 7075-T6，強度差不多，但扭轉角變成約 3 倍，因為鋁的 \(G\) 只有鋼的 1/3。要用鋁做轉向柱，就得加大外徑。</p>
+</section>
+
+<section class="concept">
+<h2 id="hub">軸轂連接：把扭矩從軸傳到齒輪、萬向節、快拆</h2>
+<table>
+<tr><th>方式</th><th>傳力機制</th><th>間隙</th><th>優缺點</th><th>適用</th></tr>
+<tr><td>平鍵 key</td><td>鍵側面剪力、擠壓</td><td>有（鍵與槽的配合）</td><td>標準化、好拆；鍵槽應力集中大</td><td>一般齒輪</td></tr>
+<tr><td>花鍵 spline</td><td>多齒分擔</td><td>小，可選配合等級</td><td>承載高、可軸向滑動；加工需拉刀或滾齒</td><td>快拆、伸縮中間軸</td></tr>
+<tr><td>D-cut / 雙平面</td><td>平面擠壓</td><td>中</td><td>好加工；承載有限、易磨出間隙</td><td>輕負載</td></tr>
+<tr><td>橫銷 pin</td><td>銷雙剪</td><td>可做到很小（鉸孔＋定位銷）</td><td>簡單；孔削弱軸</td><td>萬向節叉頭、轉向柱接頭</td></tr>
+<tr><td>壓入配合 press fit</td><td>摩擦</td><td>零</td><td>無間隙；需準確公差（第 7 章）、拆卸困難</td><td>齒輪、軸承</td></tr>
+<tr><td>夾緊 clamp</td><td>螺栓預緊產生摩擦</td><td>零</td><td>可調、可拆；需足夠預緊（第 9 章）</td><td>萬向節夾頭</td></tr>
+<tr><td>焊接 weld</td><td>焊道</td><td>零</td><td>一體化；熱影響區強度下降、變形</td><td>4130 管與叉頭</td></tr>
+<tr><td>膠合 bond</td><td>膠層剪力</td><td>零</td><td>碳纖管與金屬接頭；FS 要求強度打五折（T 3.2.8）</td><td>碳纖轉向柱</td></tr>
+</table>
+<h3 id="axial">軸向定位</h3>
+<p>軸上的零件除了要傳扭矩，還要在軸向固定：軸肩、扣環（FS T 10.2.3 只允許在不承受正常行駛負載的位置用於固定軸承等）、螺帽＋墊片、間隔套、端蓋。一個軸系通常只有一個軸承負責軸向定位（固定端），另一個可以軸向浮動（自由端），細節見第 6 章。</p>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>畫出自由體圖：力的大小、方向、作用位置與支撐條件</li>
+<li>畫出 V、M、T 圖，找出最危險截面（通常在軸肩、鍵槽、軸承處）</li>
+<li>靜態 von Mises 與疲勞（含 Kt/Kf）都檢查</li>
+<li>扭轉角與彎曲撓度列入剛性預算</li>
+<li>每個軸轂連接都檢查剪力/擠壓/摩擦是否足夠，並列入間隙預算</li>
+<li>軸向定位明確：誰擋左、誰擋右、誰允許熱膨脹</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>軸肩做成尖角（CAD 預設沒有圓角），疲勞裂紋從這裡開始。</li>
+<li>在軸最大彎矩處開扣環溝或橫孔。</li>
+<li>鋁轉向柱沿用鋼管的尺寸，強度夠但扭轉太軟。</li>
+<li>碳纖管膠合接頭用膠的標稱強度設計，忘了 T 3.2.8 的五折。</li>
+<li>小齒輪懸臂過長，導致齒面偏載（第 4 章的 \(K_H\)）與軸承壽命下降。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=1YTKedLQOa0" target="_blank" rel="noopener">The Efficient Engineer：Understanding Torsion</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=o-6V_JoRX1g" target="_blank" rel="noopener">Understanding Fatigue Failure and S-N Curves</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=LTsVPMVdhsE" target="_blank" rel="noopener">How to Read Stress Concentration Tables – Hole and Shoulder Fillet</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=kF0yYaAd7Vw" target="_blank" rel="noopener">Stress Concentration &amp; Stress Concentration Factor Explained</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://uk.misumi-ec.com/en/techblog/general-info/how-to-understand-torsion" target="_blank" rel="noopener">MISUMI Tech Blog：How to understand torsion</a><span class="tag">英文</span></li>
+<li><a href="https://mechatronics.ju.se/Torsion/" target="_blank" rel="noopener">Jönköping University：Torsion（線上教材）</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Stress_concentration" target="_blank" rel="noopener">Wikipedia：Stress concentration</a><span class="tag">英文</span></li>
+<li>書：Shigley's Mechanical Engineering Design, Ch. 6 Fatigue、Ch. 7 Shafts；Peterson's Stress Concentration Factors</li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/shaft.js"></script>
+<script src="../assets/js/widgets/ch05.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

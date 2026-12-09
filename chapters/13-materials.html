@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13. 材料與減重｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="13">
+<main><article class="content">
+<p class="chapter-meta">第 13 章</p>
+<h1>材料與減重<span class="en">Materials & Lightweighting</span></h1>
+<section class="concept">
+<h2 id="why">減重要從「選對材料＋放對位置」開始</h2>
+<p>轉向系統的零件小，但數量多、而且離車輛重心不遠；減重的效益主要在<b>總重</b>與<b>轉動慣量</b>（方向盤、轉向柱越輕，手感越靈敏）。但轉向是安全件：減重的前提是<b>強度、剛性（自由間隙與變形，FS T 2.8.4）與疲勞壽命</b>都要夠。</p>
+</section>
+
+<section class="concept">
+<h2 id="table">常用材料速查</h2>
+<table>
+<tr><th>材料</th><th>ρ [g/cm³]</th><th>σy [MPa]</th><th>E [GPa]</th><th>加工性</th><th>可焊性</th><th>典型用途</th></tr>
+<tr><td>鋁 6061-T6</td><td>2.70</td><td>276</td><td>68.9</td><td>佳</td><td>可（焊後強度下降）</td><td>一般支架、殼體</td></tr>
+<tr><td>鋁 7075-T6</td><td>2.81</td><td>503</td><td>71.7</td><td>佳</td><td>不建議焊接</td><td>高負載支架、齒輪箱、轉向柱接頭</td></tr>
+<tr><td>碳鋼 S45C</td><td>7.85</td><td>345（正常化）</td><td>205</td><td>佳</td><td>可（需預熱）</td><td>一般軸、可高週波</td></tr>
+<tr><td>鉻鉬鋼 4130</td><td>7.85</td><td>460（正常化）</td><td>205</td><td>佳</td><td>佳（TIG）</td><td>轉向柱管、焊接件</td></tr>
+<tr><td>鉻鉬鋼 SCM440 調質</td><td>7.85</td><td>835</td><td>205</td><td>中</td><td>差</td><td>小齒輪、高負載軸</td></tr>
+<tr><td>不鏽鋼 17-4PH H900</td><td>7.80</td><td>1170</td><td>196</td><td>中</td><td>可</td><td>高強度小件、耐蝕</td></tr>
+<tr><td>鈦 Ti-6Al-4V</td><td>4.43</td><td>880</td><td>114</td><td>差（貴）</td><td>需惰性氣體保護</td><td>高階減重件</td></tr>
+<tr><td>CFRP</td><td>1.55</td><td>~600（依疊層）</td><td>~60（依疊層）</td><td>需專門製程</td><td>—（膠合）</td><td>轉向柱管、方向盤</td></tr>
+<tr><td>POM</td><td>1.41</td><td>65</td><td>2.8</td><td>佳</td><td>—</td><td>襯套、導套、低負載件</td></tr>
+</table>
+<p class="small">典型值整理自 ASM / MatWeb（例：<a href="https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA7075T6" target="_blank" rel="noopener">MatWeb 7075-T6</a>）與 JIS G4051 / G4053。正常化、調質等狀態不同，數值差很多，下單前確認料證。</p>
+</section>
+
+<section>
+<h2 id="ashby">材料指標：怎樣算「比較輕」</h2>
+<div class="box formula">
+<div class="box-title">Ashby 材料指標（數值越大，同樣需求下越輕）</div>
+$$ \text{拉伸桿（強度）}: \frac{\sigma_y}{\rho},\quad \text{彎曲樑（強度）}: \frac{\sigma_y^{2/3}}{\rho},\quad \text{拉伸桿（剛性）}: \frac{E}{\rho},\quad \text{彎曲樑（剛性）}: \frac{E^{1/2}}{\rho} $$
+<div class="where">\(\sigma_y\)：降伏強度 [MPa]；\(E\)：彈性模數 [GPa]；\(\rho\)：密度 [g/cm³]。推導前提：外形比例固定、只有截面尺寸可以改變。例如彎曲樑：\(M = \sigma_y Z\)、\(Z \propto A^{3/2}\) → 所需面積 \(A \propto \sigma_y^{-2/3}\)，質量 \(m = \rho A L \propto \rho / \sigma_y^{2/3}\)。</div>
+<div class="src">來源：M. F. Ashby, <i>Materials Selection in Mechanical Design</i>, 4th ed., 第 5 章與附錄 B。</div>
+</div>
+<div data-widget="materialChart"></div>
+<p>觀察：純拉伸時鋼、鋁、鈦差不多（看強度等級）；<b>彎曲與剛性需求下，低密度材料大幅領先</b>，這就是為什麼支架多用鋁。但鋁沒有疲勞極限、彈性模數只有鋼的 1/3，剛性需求（自由間隙、變形）常常比強度更早成為限制。</p>
+</section>
+
+<section>
+<h2 id="strategy">減重手法</h2>
+<div class="box formula">
+<div class="box-title">空心軸：用一半重量拿到九成扭轉強度</div>
+$$ \tau_{max} = \frac{16\,T\,D}{\pi\,(D^4 - d^4)} $$
+<div class="where">\(T\)：扭矩 [N·mm]；\(D, d\)：外徑、內徑 [mm]。例：實心 Ø16 的抗扭截面係數 \(\pi D^3/16 = 804\ \text{mm}^3\)；管 Ø20 × 1.5（內徑 17）為 \(751\ \text{mm}^3\)（93%），截面積卻從 201 降到 87 mm²（43%）。</div>
+<div class="src">來源：Gere &amp; Goodno, <i>Mechanics of Materials</i>，圓管扭轉公式（第 3 章）。</div>
+</div>
+<ul>
+<li><b>空心化</b>：轉向柱、長軸優先用管材，應力最大在外表面，中心材料貢獻很少。</li>
+<li><b>減重孔與口袋</b>：放在應力低的位置（中性軸附近、負載路徑以外），但注意第 11 章的加工成本。</li>
+<li><b>拓樸最佳化</b>：SolidWorks Simulation、Fusion、nTop 等工具可依負載找出材料該留在哪；結果要「翻譯」成可加工的形狀。</li>
+<li><b>整合零件</b>：兩個零件加螺栓、墊圈、螺帽，合併成一件常常更輕、間隙也更小。</li>
+<li><b>不要過度減重</b>：齒輪箱殼體太薄，負載下變形會讓齒輪中心距改變、背隙增加。</li>
+</ul>
+</section>
+
+<section class="fsrule">
+<h2 id="fs">FS 規則與材料</h2>
+<ul>
+<li><b>T 3.4.4</b>：轉向、煞車、懸吊零件<b>不得</b>使用會產生非等向強度的積層製造（例如一般消費級 FDM）。積層製造件只有在證明各方向強度等效時才允許（例如經驗證的金屬 SLM 件）。</li>
+<li><b>T 10.1.2</b>：關鍵螺栓必須是鋼（見第 9 章），所以不能用鈦或鋁螺栓減重。</li>
+<li><b>T 2.8.10</b>：方向盤到齒條之間的接合必須是機械式且在技術檢查時可見；膠合接合須符合 T 3.2.8。</li>
+</ul>
+</section>
+
+<section>
+<h2 id="pairs">材料搭配注意</h2>
+<ul>
+<li><b>電位腐蝕</b>：鋼螺栓鎖鋁件、碳纖維接觸鋁件，潮濕環境會腐蝕鋁。用陽極處理、絕緣墊或防蝕膏。</li>
+<li><b>熱膨脹</b>：鋁的線膨脹係數約 23 × 10⁻⁶/K，鋼約 12 × 10⁻⁶/K。鋁座裡的鋼軸承外環，溫度升高時配合會變鬆（第 7 章）。</li>
+<li><b>咬死（galling）</b>：不鏽鋼對不鏽鋼、鈦對鈦的螺紋容易咬死，要上防咬劑。</li>
+<li><b>疲勞</b>：鋁沒有明確的疲勞極限，轉向件反覆受力，設計應力要比降伏強度低很多。</li>
+</ul>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>依負載型式（拉、彎、扭；強度或剛性）選材料，不是只看強度數字</li>
+<li>材料熱處理狀態寫在圖面（例：7075-T6、SCM440 QT 28–32 HRC）</li>
+<li>剛性需求（FS T 2.8.4 變形、自由間隙）已檢查</li>
+<li>減重特徵不在高應力區，且加工成本可接受</li>
+<li>不同金屬接觸處有防蝕處理</li>
+<li>沒有使用 FDM 等非等向積層製造做轉向件（T 3.4.4）</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>7075 做焊接件，焊道附近強度剩一半。</li>
+<li>只比較降伏強度，鈦看起來最好，結果剛性不足、成本十倍。</li>
+<li>以為「鋁比較輕」所以全用鋁，但小尺寸的高應力件（小齒輪、細軸）用鋼反而更小更輕。</li>
+<li>減重孔開在螺栓孔旁邊，邊距不足。</li>
+<li>FDM 列印的轉向支架拿去技術檢查。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=_mq8kVkl32Y" target="_blank" rel="noopener">Formula Student 轉向系統設計</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=nJkhXNFilLU" target="_blank" rel="noopener">FS 轉向系統設計與製作</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Ashby_chart" target="_blank" rel="noopener">Wikipedia：Ashby chart</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/7075_aluminium_alloy" target="_blank" rel="noopener">Wikipedia：7075 aluminium alloy</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Topology_optimization" target="_blank" rel="noopener">Wikipedia：Topology optimization</a><span class="tag">英文</span></li>
+<li><a href="https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA7075T6" target="_blank" rel="noopener">MatWeb：Aluminum 7075-T6</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/materials.js"></script>
+<script src="../assets/js/widgets/ch13.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

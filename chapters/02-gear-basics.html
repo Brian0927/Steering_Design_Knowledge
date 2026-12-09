@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02. 齒輪基礎與名詞｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="2">
+<main><article class="content">
+<p class="chapter-meta">第 2 章</p>
+<h1>齒輪基礎與名詞<span class="en">Gear Fundamentals</span></h1>
+<p class="lead">齒輪是轉向鏈的心臟。這一章把齒輪型錄與圖面上會出現的名詞一次講清楚：節圓、模數、壓力角、基圓、漸開線、作用線、接觸比、背隙。讀完你應該能看懂一顆齒輪的規格，並理解為什麼幾乎所有齒輪都長成漸開線的樣子。</p>
+
+<section class="concept">
+<h2 id="why">齒輪要解決的問題：等速比傳動</h2>
+<p>兩個圓柱互相滾動可以傳動，但扭矩一大就會打滑。加上齒以後不會打滑了，可是新問題出現：齒面接觸的位置一直在變，如果齒形選錯，轉速比會忽快忽慢，產生振動、噪音與手感上的「顆粒感」。</p>
+<p><span class="term">齒輪基本定律 <span class="en">law of gearing / conjugate action</span></span>：要讓轉速比固定，兩齒面在接觸點的<b>公法線必須永遠通過同一個固定點</b>，這個點叫<span class="term">節點 <span class="en">pitch point, P</span></span>。以兩齒輪中心為圓心、通過節點的兩個圓，就是<span class="term">節圓 <span class="en">pitch circle</span></span>。兩個節圓之間是純滾動、不滑動，所以齒輪可以想成「兩個節圓在互相滾」。</p>
+<p>滿足這個定律的曲線有很多種，工業界幾乎都用<span class="term">漸開線 <span class="en">involute</span></span>，原因在下一節。</p>
+</section>
+
+<section class="concept">
+<h2 id="involute">漸開線：從圓柱拉開的線</h2>
+<div data-widget="involuteDraw"></div>
+<p>漸開線的三個關鍵性質，直接決定了齒輪的好用程度：</p>
+<ol>
+<li><b>法線永遠與基圓相切。</b>兩個漸開線齒輪嚙合時，接觸點的公法線就是兩個基圓的<b>公切線</b>，這條固定的直線叫<span class="term">作用線 <span class="en">line of action</span></span>。接觸點一直沿著它移動，所以力的方向固定、轉速比固定。</li>
+<li><b>中心距有一點誤差也不影響轉速比。</b>中心距變大時，節圓跟著變大、壓力角變大、背隙變大，但轉速比 \(z_2/z_1\) 不變。這讓組裝公差可以放寬，是漸開線最大的實用優勢。</li>
+<li><b>齒條是直線齒。</b>基圓半徑無限大時，漸開線變成直線，所以齒條齒面是平的斜面。直線齒條刀具容易製造，可以用同一把刀加工任意齒數的齒輪（第 12 章滾齒）。</li>
+</ol>
+<div class="box formula">
+<div class="box-title">漸開線參數式與漸開線函數</div>
+$$ x = r_b(\cos t + t\sin t),\quad y = r_b(\sin t - t\cos t) \qquad \operatorname{inv}\alpha = \tan\alpha - \alpha $$
+<div class="where">\(r_b\)：基圓半徑；\(t\)：展開角 [rad]；\(\alpha\)：該點的壓力角 [rad]。漸開線函數 inv α 在齒厚與變位計算中一直出現（第 4 章）。</div>
+<div class="src">來源：ISO 21771:2007；KHK Gear Technical Reference。</div>
+</div>
+</section>
+
+<section class="concept">
+<h2 id="terms">齒輪名詞總表</h2>
+<p>下表以<b>標準全齒深</b>正齒輪為準（ISO 53 基本齒條：壓力角 20°、齒冠 \(1.00m\)、齒根 \(1.25m\)）。</p>
+<table>
+<tr><th>名詞</th><th>英文</th><th>符號/公式</th><th>說明</th></tr>
+<tr><td>模數</td><td>module</td><td>\(m = d/z\) [mm]</td><td>齒的「尺寸等級」。兩齒輪要嚙合，模數與壓力角必須相同。常用系列：1、1.25、1.5、2、2.5、3…（ISO 54）</td></tr>
+<tr><td>徑節</td><td>diametral pitch</td><td>\(P_d = 25.4/m\) [1/in]</td><td>英制規格，美系型錄常見</td></tr>
+<tr><td>齒數</td><td>number of teeth</td><td>\(z\)</td><td>整數</td></tr>
+<tr><td>節圓直徑</td><td>pitch diameter</td><td>\(d = mz\)</td><td>兩齒輪「純滾動」的假想圓</td></tr>
+<tr><td>周節</td><td>circular pitch</td><td>\(p = \pi m\)</td><td>節圓上相鄰兩齒對應點的弧長</td></tr>
+<tr><td>壓力角</td><td>pressure angle</td><td>\(\alpha\)（常用 20°）</td><td>作用線與節圓切線的夾角。越大齒根越粗、越不易根切，但軸承徑向力越大</td></tr>
+<tr><td>基圓直徑</td><td>base diameter</td><td>\(d_b = d\cos\alpha\)</td><td>漸開線的起點圓</td></tr>
+<tr><td>法向周節（基節）</td><td>base pitch</td><td>\(p_b = \pi m\cos\alpha\)</td><td>作用線上相鄰兩齒接觸點的距離</td></tr>
+<tr><td>齒冠高</td><td>addendum</td><td>\(h_a = m\)</td><td>節圓到齒頂</td></tr>
+<tr><td>齒根高</td><td>dedendum</td><td>\(h_f = 1.25m\)</td><td>節圓到齒根</td></tr>
+<tr><td>頂隙</td><td>clearance</td><td>\(c = 0.25m\)</td><td>對方齒頂到本齒根的空隙，避免頂到並容納潤滑劑、刀具圓角</td></tr>
+<tr><td>齒頂圓直徑</td><td>tip diameter</td><td>\(d_a = d + 2m\)</td><td>外徑，車床先車到這個尺寸再滾齒</td></tr>
+<tr><td>齒根圓直徑</td><td>root diameter</td><td>\(d_f = d - 2.5m\)</td><td>軸或鍵槽不能侵入這個圓以內太多</td></tr>
+<tr><td>齒厚</td><td>tooth thickness</td><td>\(s = \pi m/2\)（標準、無變位）</td><td>節圓上的弧齒厚</td></tr>
+<tr><td>中心距</td><td>center distance</td><td>\(a = m(z_1+z_2)/2\)</td><td>標準安裝距離</td></tr>
+<tr><td>齒數比</td><td>gear ratio</td><td>\(u = z_2/z_1\)</td><td>大齒輪/小齒輪</td></tr>
+<tr><td>接觸比</td><td>contact ratio</td><td>\(\varepsilon_\alpha\)</td><td>平均同時嚙合的齒對數，建議 ≥ 1.2</td></tr>
+<tr><td>背隙</td><td>backlash</td><td>\(j_t\)（圓周）、\(j_n\)（法向）</td><td>齒間的空隙，是自由間隙的來源之一</td></tr>
+</table>
+<div class="box note">
+<div class="box-title">「壓力角」和「接觸角」不是同一件事</div>
+<p>中文資料有時把齒輪的 <b>pressure angle</b> 說成「接觸角」，但在機械設計的習慣用法裡：</p>
+<ul>
+<li><b>壓力角 α</b>（齒輪）：作用線與節圓切線的夾角，決定齒面力的方向。</li>
+<li><b>接觸角 α</b>（軸承，第 6 章）：滾動體與內外環接觸點連線，和徑向平面的夾角，決定斜角滾珠軸承能承受多少軸向力。</li>
+</ul>
+<p>本站統一用「壓力角」指齒輪、「接觸角」指軸承。</p>
+</div>
+</section>
+
+<section>
+<h2 id="mesh">嚙合：作用線、接觸比與齒條</h2>
+<div data-widget="gearMesh"></div>
+<p>建議操作順序：</p>
+<ol>
+<li>按「放大嚙合區」，看紅色線段：這是<b>實際接觸路徑</b>，起點是大齒輪齒頂圓與作用線的交點，終點是小齒輪齒頂圓與作用線的交點。</li>
+<li>把 z₁ 從 14 拉到 10：出現根切警告。根切會削弱齒根、縮短接觸路徑，第 4 章用變位解決。</li>
+<li>把壓力角從 20° 改成 25°：最少齒數變少（不易根切），但接觸比下降。</li>
+<li>切到「小齒輪 × 齒條」：齒條的齒面是直線，作用線一路延伸，齒條的接觸比通常比齒輪對還高。</li>
+</ol>
+<div class="box formula">
+<div class="box-title">接觸比</div>
+$$ \varepsilon_\alpha = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a\sin\alpha}{p_b} $$
+<div class="where">\(r_a\)：齒頂圓半徑；\(r_b\)：基圓半徑；\(a\)：中心距；\(p_b = \pi m\cos\alpha\)。條件：外齒輪對、無變位時。互動圖內含變位的嚙合壓力角修正。</div>
+<div class="src">來源：Shigley's Mechanical Engineering Design 11e, §13-6；ISO 21771。</div>
+</div>
+<div class="box formula">
+<div class="box-title">不根切的最少齒數（標準齒條刀具）</div>
+$$ z_{min} = \frac{2}{\sin^2\alpha} \quad\Rightarrow\quad \alpha=20^\circ:\ z_{min}\approx 17.1 $$
+<div class="where">實務上常允許少量根切，取 \(z_{min}' \approx 14\)（20°）。若要更少齒，用正變位 \(x \ge 1 - \tfrac{z}{2}\sin^2\alpha\)。</div>
+</div>
+</section>
+
+<section>
+<h2 id="backlash">背隙與自由間隙</h2>
+<p><span class="term">背隙 <span class="en">backlash</span></span>是一齒的齒面與對方齒面之間的間隙。它來自齒厚公差、中心距誤差、跳動與熱膨脹。一般傳動需要一點背隙防止卡死；但對轉向來說，背隙直接變成方向盤的空行程。</p>
+<p>轉向用的齒輪齒條常見的處理方式，是用<b>彈簧壓塊（yoke / rack thrust pad）</b>把齒條往小齒輪壓，讓背隙接近零；或在設計時把中心距做成可調（偏心套）。這些在第 3 章詳述。</p>
+<div data-widget="playBudget"></div>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>嚙合的兩件齒輪模數、壓力角相同（齒條與小齒輪亦同）</li>
+<li>小齒輪齒數 ≥ 不根切最少齒數，或已規劃變位</li>
+<li>接觸比 ≥ 1.2（齒條通常更高）</li>
+<li>齒根圓到軸孔、鍵槽的壁厚足夠（經驗上 ≥ 2.5m，需驗算）</li>
+<li>背隙已列入自由間隙預算</li>
+<li>圖面標出 m、z、α、x、齒厚或跨齒距與精度等級（第 4 章）</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>把齒頂圓直徑當成節圓直徑，算出錯的中心距與轉向比。</li>
+<li>混用 14.5° 與 20° 壓力角的齒輪或刀具。</li>
+<li>小齒輪齒數取太少（例如 8 齒）而沒有變位，齒根被削成細腰。</li>
+<li>在 CAD 用「看起來像」的齒形畫齒輪，再拿去做線切割：齒形不是漸開線，嚙合會卡或有間隙變化。請用 SolidWorks Toolbox、KHK 或專用齒輪軟體產生齒形。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://ciechanow.ski/gears/" target="_blank" rel="noopener">Bartosz Ciechanowski：Gears（互動長文，極推薦）</a><span class="tag">英文</span></li>
+<li><a href="https://lcamtuf.substack.com/p/a-15-minute-intro-to-involute-gears" target="_blank" rel="noopener">A 15-minute intro to involute gears</a><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=NF8fpuczU5I" target="_blank" rel="noopener">GEARS BASICS – Nomenclature and Main Relations</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=_C8hu5aZjCA" target="_blank" rel="noopener">Geometry of involute gears</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=QwH7ARmF_cw" target="_blank" rel="noopener">Gear Action: Angles of Approach &amp; Recess, Contact Ratio</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=ophp1j4lTJo" target="_blank" rel="noopener">Gear Backlash Explained</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://khkgears.us/media/fqrlut1m/abcs-of-gearing-b.pdf" target="_blank" rel="noopener">KHK：ABCs of Gearing（PDF）</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_gear_nomenclature" target="_blank" rel="noopener">Wikipedia：List of gear nomenclature</a><span class="tag">英文</span></li>
+<li>書：Shigley's Mechanical Engineering Design, Ch. 13 Gears – General</li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/gear.js"></script>
+<script src="../assets/js/lib/steer.js"></script>
+<script src="../assets/js/widgets/gearprofile.js"></script>
+<script src="../assets/js/widgets/ch02.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "steering-design-knowledge",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "smoke": "node tests/smoke.mjs"
+  }
+}

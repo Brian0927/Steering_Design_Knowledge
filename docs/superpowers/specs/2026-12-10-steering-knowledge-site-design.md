@@ -27,7 +27,7 @@ Brian 要從零開始設計 FS 賽車轉向系統，需要一個能讀懂並掌�
 ## 3. 限制
 - 語言：繁體中文、台灣用語；專有名詞首次出現附英文（例：節圓 pitch circle）。
 - 技術：純 HTML/CSS/JS，**無 build 步驟**，雙擊 index.html 可離線開（KaTeX 等 CDN 資源除外；離線時公式退化為原文）。
-- 規則來源：FS_Rules_2027_v1.0（專案檔），主要 T 2.8 轉向、T 3.4.4 積層製造、T 10.2.5 桿端/球面軸承、T 10 螺件與 T 10.2.1 鎖緊螺帽至少露出兩牙；引用時標條號。
+- 規則來源：FS_Rules_2027_v1.0（專案檔），主要 T 2.8 轉向、T 3.4.4 積層製造、T 10.2.5 桿端/球面軸承、T 10 螺件與 T 10.2.4 鎖緊螺帽至少露出兩牙；T 10.2.2 螺紋膠與預緊不算正鎖固；引用時標條號。
 - 標準以 ISO 為主（ISO 286 配合、ISO 1101 幾何公差、ISO 6336 / AGMA 齒輪強度、ISO 898 螺栓等級），必要時對照 JIS/CNS。
 - Repo：GitHub `Brian0927/Steering_Design_Knowledge`，只能建立 private。免費帳號 private repo 無法開 GitHub Pages；要上網瀏覽需 Brian 自行改 public 後開 Pages（README 寫步驟）。
 - 參考資料：專案內 ETH E33 成本報告、Ecurie Aix 支援資料可作為「業界/他隊怎麼加工」的一般性案例來源，但不拆解隊上零件。

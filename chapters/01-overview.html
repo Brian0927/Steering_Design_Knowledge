@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01. 轉向系統總覽與 FS Rules｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="1">
+<main><article class="content">
+<p class="chapter-meta">第 1 章</p>
+<h1>轉向系統總覽與 FS Rules<span class="en">Steering System Overview</span></h1>
+<p class="lead">轉向系統把駕駛手上的扭矩，轉成前輪繞主銷（kingpin）的轉角。這一章先把整條「轉向鏈」走一遍，認識每個零件的工作、受力從哪裡來，以及 FS Rules 2027 對轉向的硬性限制。後面所有章節，都是在回答「這條鏈上的某個環節要怎麼設計」。</p>
+
+<section class="concept">
+<h2 id="chain">轉向鏈：從方向盤到車輪</h2>
+<p>典型的 FS 賽車採用<span class="term">齒輪齒條式轉向 <span class="en">rack-and-pinion steering</span></span>。由駕駛端往車輪端依序是：</p>
+<table>
+<tr><th>#</th><th>零件</th><th>功能</th><th>主要受力</th><th>本站章節</th></tr>
+<tr><td>1</td><td>方向盤 steering wheel</td><td>駕駛施力的位置，FS 規定要能快拆</td><td>手施力 → 扭矩、彎矩</td><td>1、13</td></tr>
+<tr><td>2</td><td>快拆 quick release</td><td>戴手套也能拆裝的連接器（T 2.8.5）</td><td>扭矩、彎矩、間隙</td><td>1、7</td></tr>
+<tr><td>3</td><td>轉向柱 steering column / shaft</td><td>傳遞扭矩，常為空心管</td><td>扭轉、彎曲</td><td>5</td></tr>
+<tr><td>4</td><td>軸承座（上座）</td><td>支撐轉向柱、定位、承受徑向與軸向力</td><td>徑向力、軸向力</td><td>6、7、8</td></tr>
+<tr><td>5</td><td>萬向節或傘齒輪換向</td><td>轉向柱與小齒輪軸不共線時改變方向</td><td>扭矩、角度誤差</td><td>3</td></tr>
+<tr><td>6</td><td>小齒輪 pinion</td><td>把旋轉變成齒條的直線運動</td><td>齒根彎曲、齒面接觸應力</td><td>2、3、4</td></tr>
+<tr><td>7</td><td>齒條 rack 與齒條殼（下座）</td><td>左右移動，推拉拉桿；殼體固定在車架上</td><td>軸向力、壓扣力、彎曲</td><td>3、4、6</td></tr>
+<tr><td>8</td><td>轉向拉桿 tie rod</td><td>連接齒條與轉向臂，可調長度以調束角</td><td>拉、壓（挫屈）</td><td>9、10</td></tr>
+<tr><td>9</td><td>桿端軸承 rod end</td><td>允許多方向擺動的球形接頭</td><td>徑向力、雙剪</td><td>6、9</td></tr>
+<tr><td>10</td><td>轉向臂 steering arm（在立柱 upright 上）</td><td>把拉桿的直線力變成繞主銷的力矩</td><td>彎曲</td><td>1</td></tr>
+</table>
+<div data-widget="steeringChain"></div>
+<p>從互動圖可以看到三件事：</p>
+<ol>
+<li><b>小齒輪的節圓決定「每圈齒條走多少」</b>。這個值叫 <span class="term">C-factor</span>（mm/rev），等於小齒輪節圓周長 \(\pi m z\)。</li>
+<li><b>轉向臂越短，同樣齒條行程得到的車輪轉角越大</b>，轉向越「快」，但拉桿與齒條的受力也越大。</li>
+<li><b>整體轉向比</b> = 方向盤角度 ÷ 車輪角度。FS 賽道彎多又急，常見方向盤只轉約 ±90°～±120° 就能到最大輪角（依車隊設計而異，屬經驗值）。</li>
+</ol>
+</section>
+
+<section>
+<h2 id="terms">核心名詞</h2>
+<div class="box formula">
+<div class="box-title">齒條行程與 C-factor</div>
+$$ s = \pi\, m\, z \cdot \frac{\theta}{360^\circ} \qquad C = \pi\, m\, z \ \ [\text{mm/rev}] $$
+<div class="where">\(s\)：齒條行程 [mm]；\(m\)：模數 [mm]；\(z\)：小齒輪齒數；\(\theta\)：小齒輪轉角 [°]。條件：小齒輪與方向盤 1:1 直連（中間若有換向齒輪，要乘上其齒數比）。</div>
+<div class="src">來源：節圓滾動不滑動的幾何關係（第 2 章詳述）。</div>
+</div>
+<div class="box formula">
+<div class="box-title">車輪轉角（轉向臂近似）</div>
+$$ \delta \approx \arcsin\!\left(\frac{s}{\ell_{arm}}\right) $$
+<div class="where">\(\ell_{arm}\)：主銷到拉桿球頭的有效臂長（俯視面）[mm]。條件：拉桿大致平行齒條、忽略 Ackermann 與懸吊行程造成的幾何變化。實車請用 CAD 或運動學軟體（如 Lotus、OptimumK）做完整掃描。</div>
+</div>
+<details class="prereq"><summary>先備知識：扭矩與力臂</summary>
+<p>扭矩 \(T = F \times r\)。駕駛雙手各出力 \(F\)，方向盤半徑 \(r\)，則轉向柱扭矩 \(T = 2Fr\)。舉例（假設值）：每手 250 N、半徑 0.13 m，\(T = 2 \times 250 \times 0.13 = 65\ \text{N·m}\)。這個「駕駛最大扭矩」是後續齒輪、軸、鍵與螺栓計算的起點。實際數值建議用扭力扳手或荷重元在模擬座椅上量測自己車隊的車手，而不是照抄別人的數字。</p>
+</details>
+<h3 id="ackermann">Ackermann 轉向幾何</h3>
+<p>車子轉彎時，內側輪走的圓比外側輪小，所以內側輪要轉得比較多。若四輪都沒有側滑，兩前輪的垂線必須交在後軸延長線上的同一點，這叫 <span class="term">理想 Ackermann <span class="en">100% Ackermann</span></span>：</p>
+<div class="box formula">
+$$ \cot\delta_o - \cot\delta_i = \frac{t}{L} $$
+<div class="where">\(\delta_o,\delta_i\)：外、內側輪角；\(t\)：前輪距；\(L\)：軸距。條件：低速、輪胎無側滑角。</div>
+<div class="src">來源：Milliken &amp; Milliken, <i>Race Car Vehicle Dynamics</i>, Ch. 19；Wikipedia: Ackermann steering geometry。</div>
+</div>
+<div data-widget="ackermann"></div>
+<p>賽車在高速彎道輪胎一定有側滑角，內外輪載重也不同，所以實際 Ackermann 百分比是<b>車輛動態</b>的選擇，常見從平行轉向到 100% 以上都有。對轉向零件設計者來說，重點是：Ackermann 主要由轉向臂、拉桿與齒條的相對位置決定，改它就會改到拉桿長度、齒條長度與齒條固定座位置。</p>
+<h3 id="freeplay">自由間隙（free play）</h3>
+<p>方向盤可以「空轉」而車輪不動的角度，是整條鏈上所有間隙的總和：快拆的花鍵間隙、萬向節間隙、齒輪背隙、桿端軸承間隙、螺栓孔間隙……FS 規定總和不能超過 <b>7°</b>（T 2.8.4）。間隙是一路<b>串聯累加</b>的，而且越靠近車輪端的間隙，換算到方向盤會被轉向比<b>放大</b>。</p>
+<div class="box formula">
+<div class="box-title">背隙換算成方向盤角度</div>
+$$ \Delta\theta \approx \frac{j_t}{d/2}\cdot\frac{180^\circ}{\pi} $$
+<div class="where">\(j_t\)：節圓上的圓周背隙 [mm]；\(d\)：小齒輪節圓直徑 [mm]。例：\(j_t=0.1\) mm、\(d=30\) mm → 約 0.38°。條件：小齒輪與方向盤 1:1。</div>
+</div>
+</section>
+
+<section class="fsrule box">
+<div class="box-title">FS Rules 2027 與轉向相關條文（摘要，以原文為準）</div>
+<table>
+<tr><th>條號</th><th>內容</th><th>對設計的意義</th></tr>
+<tr><td>T 2.8.1</td><td>禁止用鋼索或皮帶傳動轉向（自駕致動器除外）</td><td>只能用齒輪、連桿、軸等剛性機構</td></tr>
+<tr><td>T 2.8.2</td><td>方向盤必須直接機械驅動前輪</td><td>不可線傳（steer-by-wire）</td></tr>
+<tr><td>T 2.8.3</td><td>必須有<b>正向限位</b>，且限位要<b>做在齒條上</b>；要防止輪胎輪圈碰到其他零件；靜止時要能轉動</td><td>齒條行程要留限位塊或限位環的空間；靜止轉向力不可過大</td></tr>
+<tr><td>T 2.8.4</td><td>方向盤處總自由間隙 ≤ <b>7°</b>；轉向在駕駛施力下不得有過度變形，技術檢查會由官員實際轉動檢查</td><td>間隙預算、剛性設計（第 2、14 章）</td></tr>
+<tr><td>T 2.8.5</td><td>方向盤要用快拆接到轉向柱，戴手套、正常坐姿下可操作</td><td>快拆的軸向定位與間隙要納入間隙預算</td></tr>
+<tr><td>T 2.8.6</td><td>方向盤任何位置都不得在 front hoop 後方超過 250 mm</td><td>轉向柱長度與角度的上限</td></tr>
+<tr><td>T 2.8.7</td><td>方向盤外緣須連續、接近圓或橢圓，不可有內凹</td><td>方向盤外型</td></tr>
+<tr><td>T 2.8.8</td><td>任何角度下方向盤頂端都不得高於 front hoop 頂面</td><td>轉向柱高度</td></tr>
+<tr><td>T 2.8.9</td><td>齒條必須機械固定在主結構上；所有靜止的轉向零件都要在翻滾保護包絡內（T 1.1.16）</td><td>齒條座要鎖在車架/單體殼，不可只靠膠</td></tr>
+<tr><td>T 2.8.10</td><td>方向盤到齒條之間的接頭都必須是機械式、技術檢查時看得到；膠合依 T 3.2.8（強度打五折）</td><td>每個接頭要能被看見，膠合要有強度餘裕</td></tr>
+<tr><td>T 3.4.4</td><td>轉向、煞車、懸吊零件不得使用會造成<b>強度異向</b>的積層製程（如消費級 FDM）；能證明各方向強度相當才允許</td><td>金屬 3D 列印需有測試證據</td></tr>
+<tr><td>T 10.1.1–10.1.3</td><td>轉向屬於<b>關鍵螺件</b>：鋼製、至少 M4、8.8 級、外六角或內六角圓柱頭螺栓</td><td>第 9 章</td></tr>
+<tr><td>T 10.2.2、10.2.4</td><td>關鍵螺件須<b>正向鎖固</b>：安全線、開口銷、尼龍螺帽（≤80 °C）、全金屬鎖緊螺帽、鎖片、止動墊圈；<b>螺紋膠與預緊不算</b>；鎖緊螺帽外至少露出兩牙</td><td>第 9 章</td></tr>
+<tr><td>T 10.2.5、10.2.6</td><td>桿端/球面軸承要雙剪或被大於殼內徑的墊圈/螺栓頭擋住；可調拉桿端要用 jam nut 鎖住</td><td>第 6、10 章</td></tr>
+</table>
+<p class="chapter-meta">依據專案內 FS_Rules_2027_v1.0.pdf 整理。各賽事可能另有補充規定，報名前請再核對當年版本。</p>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>已量測（或合理假設並註明）駕駛最大扭矩，所有零件都以同一個設計扭矩計算</li>
+<li>已決定轉向比與最大輪角，並由此算出齒條行程與小齒輪節圓</li>
+<li>已列出整條鏈上每個間隙來源，總和換算到方向盤 &lt; 7°，且留餘裕</li>
+<li>限位在齒條上，且在限位處輪胎、輪圈不會碰到懸吊或車身</li>
+<li>方向盤在所有角度都符合 250 mm 與 front hoop 高度限制</li>
+<li>所有轉向螺件符合 T 10.1 規格並有正向鎖固</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>只算齒輪強度，忘了快拆、萬向節、鍵槽也會在同一個扭矩下失效。</li>
+<li>每個零件各自「看起來很緊」，但間隙累加後超過 7°。</li>
+<li>限位做在方向盤或轉向柱上，不符合 T 2.8.3「限位須在齒條上」。</li>
+<li>以為螺紋膠可以當鎖固，技術檢查會被打回（T 10.2.2）。</li>
+<li>把齒條座用膠黏在單體殼而沒有機械固定（T 2.8.9）。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=Z1Y14AejfQU" target="_blank" rel="noopener">How Car Steering Works – Rack &amp; Pinion</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=O2ONv5MrpFg" target="_blank" rel="noopener">How does Ackerman Steering actually work? Pro and Anti Ackerman Explained</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=nJkhXNFilLU" target="_blank" rel="noopener">Race Car Design Part 4: Steering Geometry and Kinematics</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=_mq8kVkl32Y" target="_blank" rel="noopener">FSAE Steering System（SFSU 2017）</a><span class="tag video">影片</span><span class="tag">英文</span>：看其他車隊的實際做法</li>
+<li><a href="https://en.wikipedia.org/wiki/Ackermann_steering_geometry" target="_blank" rel="noopener">Wikipedia：Ackermann steering geometry</a><span class="tag">英文</span></li>
+<li><a href="https://auto.howstuffworks.com/steering2.htm" target="_blank" rel="noopener">HowStuffWorks：How Car Steering Works</a><span class="tag">英文</span></li>
+<li><a href="https://www.formulastudent.de/pr/news" target="_blank" rel="noopener">Formula Student Germany 最新規則公告</a><span class="tag">英文</span></li>
+<li>書：Milliken &amp; Milliken, <i>Race Car Vehicle Dynamics</i>（SAE），Ch. 19 Steering Systems</li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/steer.js"></script>
+<script src="../assets/js/widgets/ch01.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06. 軸承｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="6">
+<main><article class="content">
+<p class="chapter-meta">第 6 章</p>
+<h1>軸承<span class="en">Bearings</span></h1>
+<p class="lead">軸承讓軸可以轉、又把力傳到殼體。選錯種類、排錯方向、配錯公差，就會出現間隙、卡滯或早期損壞。這一章從結構與名詞開始，講到排列方式、壽命與靜負荷，以及安裝時的軸肩、圓角與固定。</p>
+
+<section class="concept">
+<h2 id="anatomy">結構與名詞</h2>
+<table>
+<tr><th>名詞</th><th>英文</th><th>說明</th></tr>
+<tr><td>內環 / 外環</td><td>inner / outer ring</td><td>與軸、與軸承座配合的兩個環</td></tr>
+<tr><td>滾動體</td><td>rolling element</td><td>鋼珠、圓柱滾子、圓錐滾子、滾針</td></tr>
+<tr><td>保持器</td><td>cage / retainer</td><td>讓滾動體等距分布</td></tr>
+<tr><td>接觸角</td><td>contact angle α</td><td>滾動體與內外環接觸點連線，與徑向平面的夾角。越大越能承受軸向力</td></tr>
+<tr><td>內部游隙</td><td>internal clearance（C2 / CN / C3）</td><td>未安裝時內外環能相對移動的量。過盈配合會吃掉游隙</td></tr>
+<tr><td>預壓</td><td>preload</td><td>刻意讓游隙變成負值，提高剛性、消除間隙；代價是摩擦與發熱</td></tr>
+<tr><td>動額定負荷 C</td><td>basic dynamic load rating</td><td>L10 = 10⁶ 轉時能承受的負荷，用於壽命計算</td></tr>
+<tr><td>靜額定負荷 C0</td><td>basic static load rating</td><td>造成約萬分之一滾動體直徑永久變形的負荷，用於低速、擺動、衝擊</td></tr>
+<tr><td>密封/遮蔽</td><td>2RS / 2Z</td><td>RS 為橡膠接觸密封（防水防塵、摩擦稍大），Z 為鐵蓋非接觸</td></tr>
+</table>
+<h3 id="code">型號怎麼讀</h3>
+<p>以 ISO 尺寸系列為例：<code>6204-2RS</code> → 6 = 深溝滾珠；2 = 尺寸系列；04 = 內徑代號（04 以上 ×5，所以 d = 20 mm）；2RS = 兩側橡膠密封。內徑代號 00、01、02、03 分別是 10、12、15、17 mm。<code>3204</code> = 雙列斜角滾珠、d = 20 mm；<code>AXK 2035</code> = 推力滾針保持器組件、d = 20、D = 35 mm，需搭配 AS 墊圈或淬硬的座面當滾道。</p>
+</section>
+
+<section class="concept">
+<h2 id="types">種類與選用</h2>
+<div data-widget="bearingTypes"></div>
+<table>
+<tr><th>位置</th><th>主要負載</th><th>常見選擇</th><th>理由</th></tr>
+<tr><td>轉向柱上端（方向盤附近）</td><td>徑向（駕駛手壓）、偶有軸向</td><td>深溝滾珠、滑動軸套</td><td>轉速低，重視輕量與低間隙</td></tr>
+<tr><td>轉向柱下端 / 換向箱</td><td>徑向＋齒輪推力</td><td>雙列斜角、成對斜角、深溝＋推力滾針</td><td>傘齒輪推力雙向，需軸向剛性</td></tr>
+<tr><td>小齒輪軸</td><td>齒輪分離力、壓塊推力</td><td>兩端深溝或滾針＋深溝</td><td>跨式支撐減少偏載</td></tr>
+<tr><td>齒條</td><td>徑向、軸向滑動</td><td>滑動軸套（銅、PTFE 襯）</td><td>直線運動用滾動軸承不划算</td></tr>
+<tr><td>拉桿兩端</td><td>拉壓＋擺動</td><td>桿端軸承 / 球面軸承</td><td>允許多方向角度變化（T 10.2.5 雙剪）</td></tr>
+</table>
+</section>
+
+<section class="concept">
+<h2 id="arrange">排列方式：固定端與自由端</h2>
+<p>一根軸若有兩個軸承，<b>軸向只能由一個地方「說了算」</b>，否則溫度變化或加工誤差會讓兩個軸承互相頂住。三種典型做法：</p>
+<ol>
+<li><b>固定端－自由端</b>：一顆軸承內外環都軸向固定（承受雙向推力），另一顆外環可在座孔內滑動。</li>
+<li><b>調整式（成對斜角或圓錐滾子）</b>：兩顆各擋一個方向，用螺帽或墊片調整到零游隙或預壓。剛性最高，轉向換向箱常用。</li>
+<li><b>浮動式</b>：兩顆都允許少量軸向移動，由其他零件（例如齒輪嚙合）定位。只適合軸向力很小的情況。</li>
+</ol>
+<div data-widget="dbdfArrange"></div>
+</section>
+
+<section class="concept">
+<h2 id="life">壽命與靜負荷</h2>
+<div class="box formula">
+<div class="box-title">基本額定壽命與等效負荷（ISO 281、ISO 76）</div>
+$$ L_{10} = \left(\frac{C}{P}\right)^{p}\ [10^6\ \text{轉}],\quad p = 3\ (\text{球}),\ \tfrac{10}{3}\ (\text{滾子});\qquad P = XF_r + YF_a;\qquad s_0 = \frac{C_0}{P_0} $$
+<div class="where">\(X, Y\)：依軸承型式與 \(F_a/F_r\)、\(F_a/C_0\) 查型錄；\(P_0 = X_0F_r + Y_0F_a\)（深溝滾珠 \(X_0\)=0.6、\(Y_0\)=0.5，且 \(P_0 \ge F_r\)）；\(s_0\)：靜安全係數，衝擊負載建議 ≥ 1.5–2（依型錄建議）。L10 表示 90% 的軸承能達到的壽命。</div>
+<div class="src">來源：ISO 281:2007、ISO 76:2006；SKF/NSK 型錄。</div>
+</div>
+<div data-widget="l10Calc"></div>
+<p><b>轉向軸承的特殊情況</b>：轉角小、反覆擺動，滾動體一直在同一段滾道上來回，潤滑脂不容易回流，可能產生<b>偽布氏壓痕（false brinelling）</b>與磨耗。對策：選用承載較大的型號（看 C0）、使用適合擺動的潤滑脂、避免過大預壓。</p>
+</section>
+
+<section class="concept">
+<h2 id="mount">安裝：配合、軸肩與固定</h2>
+<ul>
+<li><b>配合原則</b>：相對負載方向「旋轉」的那個環用過盈配合，「靜止」的那個環可用較鬆的配合。轉向柱的內環隨軸轉、負載方向固定 → 內環過盈（如 k5、j6）、外環間隙或過渡（如 H7、J7）。細節見<a href="07-fits.html">第 7 章</a>。</li>
+<li><b>軸肩高度</b>：要夠高讓內環靠得穩，但不能超過內環厚度，否則拆卸工具卡不到。型錄會給建議的軸肩直徑 \(d_a\)。</li>
+<li><b>圓角</b>：軸肩圓角半徑必須<b>小於</b>軸承內環倒角 \(r_{s\,min}\)，否則軸承會「騎」在圓角上靠不平。若需要大圓角降低應力集中，用退刀槽或間隔環。</li>
+<li><b>軸向固定</b>：軸用扣環（DIN 471）、孔用扣環（DIN 472）、鎖緊螺帽＋止動墊圈、端蓋。FS T 10.2.3：扣環只能用於固定軸承等且在正常行駛時不受負載的位置，溝槽須依標準製作。</li>
+<li><b>座孔真圓度與垂直度</b>：座孔不圓會讓外環變形、游隙改變；兩個座孔不同軸會讓軸承內部歪斜。這些用幾何公差控制（<a href="08-gdt.html">第 8 章</a>）。</li>
+</ul>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>每顆軸承的負載方向（徑向/軸向/力矩）已標示，型式選擇有理由</li>
+<li>軸系有明確的固定端與自由端，或有調整/預壓手段</li>
+<li>已檢查靜安全係數 s0 與（如需要）L10</li>
+<li>軸與座孔的公差依負載型態選定，並考慮過盈對游隙的影響</li>
+<li>軸肩高度、圓角、倒角符合型錄建議</li>
+<li>座孔真圓度、兩孔同軸度、端面垂直度已在圖面上標註</li>
+<li>拉桿桿端軸承符合 T 10.2.5（雙剪或大墊圈擋住）</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>兩顆深溝軸承都用扣環把外環兩側擋死，軸熱脹或加工誤差時互相頂住。</li>
+<li>單顆斜角軸承用在雙向推力位置，反向推力時整個軸竄動。</li>
+<li>軸肩圓角比軸承倒角大，軸承沒有靠到底，預壓與位置全錯。</li>
+<li>座孔用 H7 但鋁座在溫度上升後膨脹比鋼軸承外環多，外環開始在座孔內滑轉（creep）。</li>
+<li>只看 L10，忽略低速擺動時的靜負荷與偽布氏壓痕。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=UhMz44y_EwY" target="_blank" rel="noopener">Learn About the Basics of Ball Bearings, Needle Bearings, Tapered Bearings</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=HwiT92neBac" target="_blank" rel="noopener">Fundamentals of Bearings with Rolling Elements</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=lSiTwOUh-mU" target="_blank" rel="noopener">Angular Contact Bearing Preload and Bearing Internal Clearance</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=E_OO8xaz8Gg" target="_blank" rel="noopener">Duplex Bearing Arrangement in Single Row Angular Contact Ball Bearing</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.nsk.com/tools-resources/abc-bearings/bearing-basics/" target="_blank" rel="noopener">NSK：Bearing Basics（ABC of Bearings）</a><span class="tag">英文</span></li>
+<li><a href="https://www.nsk.com/tools-resources/abc-bearings/differentiating-rolling-bearings/" target="_blank" rel="noopener">NSK：Differentiating Rolling Bearings</a><span class="tag">英文</span></li>
+<li><a href="https://koyo.jtekt.co.jp/en/2019/09/column01-04.html" target="_blank" rel="noopener">JTEKT（Koyo）：What Are the Differences Between Bearings?</a><span class="tag">英文</span></li>
+<li><a href="https://cdn.skfmediahub.skf.com/api/public/0901d196804154d8/pdf_preview_medium/0901d196804154d8_pdf_preview_medium.pdf" target="_blank" rel="noopener">SKF 型錄（PDF，含配合與安裝）</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Rod_end_bearing" target="_blank" rel="noopener">Wikipedia：Rod end bearing</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/bearing.js"></script>
+<script src="../assets/js/widgets/ch06.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

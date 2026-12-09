@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轉向設計知識庫｜Steering Design Knowledge</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="./" data-chapter="0">
+<main><article class="content">
+<section class="hero">
+  <h1>轉向設計知識庫<span class="en">Steering Design Knowledge for Formula Student</span></h1>
+  <p class="lead">從零開始學會設計學生方程式賽車的轉向系統：齒輪與齒條、軸、軸承、公差配合、幾何公差、鎖固、墊片與軸套、可加工性、加工流程、材料與減重，以及 FS Rules 2027 的限制。</p>
+</section>
+
+<div data-widget="roadmap"></div>
+
+<h2 id="how">怎麼使用這個網站</h2>
+<ul>
+  <li><b>照順序讀</b>：第 1 章建立全貌，第 2–4 章是齒輪，第 5–6 章是軸與軸承，第 7–8 章是公差，第 9–10 章是鎖固與小零件，第 11–14 章是製造與驗證。</li>
+  <li><b>每章固定結構</b>：概念 → 名詞與公式（附符號、單位、來源、適用條件）→ 互動圖 → <span style="color:var(--ok)">設計檢查清單</span> → <span style="color:var(--warn)">常見錯誤</span> → <span style="color:var(--fs)">FS Rules</span> → 延伸學習（影片與文件）。</li>
+  <li><b>動手玩互動圖</b>：拖滑桿、看數字變化，再回頭對照公式。互動圖與例題用的是同一套計算程式，數字會一致。</li>
+  <li><b>先備知識</b>：用虛線框「先備知識」補靜力學、材料力學基礎，已經會的可以跳過。</li>
+  <li>右上角可以搜尋名詞（例如「H7」「節圓」「預緊力」），也可以切換深色模式。</li>
+</ul>
+
+<h2 id="chapters">全部章節</h2>
+<div class="cards" id="cards"></div>
+
+<h2 id="units">本站慣例</h2>
+<table>
+<tr><th>項目</th><th>慣例</th></tr>
+<tr><td>長度</td><td>mm（公差用 µm 或 mm，會標明）</td></tr>
+<tr><td>力、扭矩、應力</td><td>N、N·m（或 N·mm，會標明）、MPa = N/mm²</td></tr>
+<tr><td>角度</td><td>文字用 °，公式內三角函數以弧度計算</td></tr>
+<tr><td>標準</td><td>以 ISO 為主（ISO 286、ISO 1101、ISO 6336、ISO 898-1），必要時對照 AGMA、JIS、CNS</td></tr>
+<tr><td>規則</td><td>Formula Student Rules 2027 v1.0，引用時標條號，例如 T 2.8.4</td></tr>
+</table>
+<p class="chapter-meta">本站為學習用途整理，實際設計請以最新官方規則、標準原文與廠商型錄為準。</p>
+</article></main>
+<script src="assets/js/chapters.js"></script>
+<script src="assets/js/widgets/_registry.js"></script>
+<script src="assets/js/widgets/roadmap.js"></script>
+<script>
+(function(){var box=document.getElementById('cards');SDK_CHAPTERS.filter(function(c){return c.n>0}).forEach(function(c){var a=document.createElement('a');a.className='card'+(c.status==='todo'?' todo':'');a.href=c.file;a.innerHTML='<span class="num">'+String(c.n).padStart(2,'0')+'</span><span class="t">'+c.title+'</span><small>'+c.en+(c.status==='todo'?'（撰寫中）':'')+'</small>';box.appendChild(a);});})();
+</script>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
