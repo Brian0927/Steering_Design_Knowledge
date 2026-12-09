@@ -19,6 +19,7 @@
 <section class="concept">
 <h2 id="why">為什麼需要公差</h2>
 <p>沒有任何零件能做到剛好 20.000 mm。公差就是「允許的誤差範圍」。公差給太寬，零件裝起來晃、間隙超過 7°；給太緊，加工成本暴增、甚至做不出來。好的設計是<b>只在功能需要的地方給緊公差</b>，其他地方用一般公差（如 ISO 2768-m）。</p>
+<div data-widget="toleranceCost"></div>
 </section>
 
 <section class="concept">
@@ -48,6 +49,7 @@ $$ i = 0.45\sqrt[3]{D} + 0.001D\ [\mu\text{m}],\qquad \text{IT7} \approx 16i,\ \
 <div class="where">\(D\)：尺寸區間上下界的幾何平均 [mm]。實務上直接查 ISO 286-2 表格（本站互動圖即用表格值），公式只是幫助理解「尺寸越大公差越大，但不是線性」。</div>
 <div class="src">來源：ISO 286-1:2010。</div>
 </div>
+<div data-widget="deviationTerms"></div>
 </section>
 
 <section>
@@ -102,6 +104,7 @@ $$ i = 0.45\sqrt[3]{D} + 0.001D\ [\mu\text{m}],\qquad \text{IT7} \approx 16i,\ \
 </ul>
 <h3 id="stack">公差累積（stack-up）</h3>
 <p>多個零件串起來時，誤差會累加。例如軸承跨距 = 殼體長度 − 兩個軸承座深度 − 墊片厚度。最差情況（worst case）是所有公差直接相加；統計法（RSS）是 \(\sqrt{\sum t_i^2}\)，適合大量生產。學生車隊件數少，建議用最差情況，再用<b>墊片或可調螺帽</b>吸收剩餘誤差。</p>
+<div data-widget="goNoGo"></div>
 </section>
 
 <section class="checklist box">
@@ -145,6 +148,7 @@ $$ i = 0.45\sqrt[3]{D} + 0.001D\ [\mu\text{m}],\qquad \text{IT7} \approx 16i,\ \
 <script src="../assets/js/widgets/_registry.js"></script>
 <script src="../assets/js/lib/fits.js"></script>
 <script src="../assets/js/widgets/ch07.js"></script>
+<script src="../assets/js/widgets/x06_09.js"></script>
 <script src="../assets/js/search-index.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
