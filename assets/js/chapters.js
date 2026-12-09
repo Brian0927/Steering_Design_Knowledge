@@ -2,7 +2,7 @@
 (function (w) {
   w.SDK_CHAPTERS = [
     { n: 0, slug: 'home', title: '首頁與學習路線', en: 'Roadmap', file: 'index.html', keywords: ['路線圖', 'roadmap'] },
-    { n: 1, slug: 'overview', title: '轉向系統總覽與 FS Rules', en: 'Steering System Overview', file: 'chapters/01-overview.html', keywords: ['Ackermann', '轉向比', '自由間隙', 'free play', 'T 2.8', '快拆', 'quick release', '萬向節'], status: 'todo' },
+    { n: 1, slug: 'overview', title: '轉向系統總覽與 FS Rules', en: 'Steering System Overview', file: 'chapters/01-overview.html', keywords: ['Ackermann', '轉向比', '自由間隙', 'free play', 'T 2.8', '快拆', 'quick release', '萬向節'] },
     { n: 2, slug: 'gear-basics', title: '齒輪基礎與名詞', en: 'Gear Fundamentals', file: 'chapters/02-gear-basics.html', keywords: ['節圓', 'pitch circle', '模數', 'module', '壓力角', 'pressure angle', '漸開線', 'involute', '基圓', '接觸比', '背隙', 'backlash'], status: 'todo' },
     { n: 3, slug: 'gear-types', title: '齒輪種類與嚙合', en: 'Gear Types & Meshing', file: 'chapters/03-gear-types.html', keywords: ['正齒輪', 'spur', '螺旋齒輪', 'helical', '傘齒輪', 'bevel', '蝸桿', 'worm', '齒條', 'rack', '小齒輪', 'pinion'], status: 'todo' },
     { n: 4, slug: 'gear-design', title: '齒輪設計與強度', en: 'Gear Design & Strength', file: 'chapters/04-gear-design.html', keywords: ['Lewis', 'AGMA', 'ISO 6336', '根切', 'undercut', '變位', 'profile shift', '齒寬', '接觸應力', 'Hertz'], status: 'todo' },
