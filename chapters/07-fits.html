@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07. 公差與配合｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="7">
+<main><article class="content">
+<p class="chapter-meta">第 7 章</p>
+<h1>公差與配合<span class="en">Limits & Fits</span></h1>
+<p class="lead">圖面上的「Ø20 H7」「Ø20 g6」是什麼意思？為什麼軸承座孔標 H7、銷孔標 H7、軸標 k6？這一章把 ISO 286 的公差與配合系統講透，最後落到軸承、銷、齒輪與軸套的實際選擇。</p>
+
+<section class="concept">
+<h2 id="why">為什麼需要公差</h2>
+<p>沒有任何零件能做到剛好 20.000 mm。公差就是「允許的誤差範圍」。公差給太寬，零件裝起來晃、間隙超過 7°；給太緊，加工成本暴增、甚至做不出來。好的設計是<b>只在功能需要的地方給緊公差</b>，其他地方用一般公差（如 ISO 2768-m）。</p>
+</section>
+
+<section class="concept">
+<h2 id="terms">名詞</h2>
+<table>
+<tr><th>名詞</th><th>英文</th><th>符號</th><th>說明</th></tr>
+<tr><td>公稱尺寸</td><td>nominal size</td><td>D</td><td>圖面上的基本尺寸，例：Ø20</td></tr>
+<tr><td>上偏差 / 下偏差</td><td>upper / lower deviation</td><td>孔 ES / EI；軸 es / ei</td><td>最大、最小允許尺寸減公稱尺寸</td></tr>
+<tr><td>公差</td><td>tolerance</td><td>IT</td><td>上偏差 − 下偏差，永遠為正</td></tr>
+<tr><td>基本偏差</td><td>fundamental deviation</td><td>字母</td><td>離零線最近的那個偏差，決定公差帶的<b>位置</b></td></tr>
+<tr><td>公差等級</td><td>tolerance grade</td><td>數字 IT01–IT18</td><td>決定公差帶的<b>寬度</b></td></tr>
+<tr><td>零線</td><td>zero line</td><td>—</td><td>公稱尺寸所在的位置</td></tr>
+</table>
+<div class="box note">
+<div class="box-title">代號怎麼讀：「H7」＝字母（位置）＋數字（寬度）</div>
+<ul>
+<li><b>大寫是孔，小寫是軸。</b></li>
+<li><b>H</b>：孔的下偏差剛好為 0（孔不會比公稱小）。<b>h</b>：軸的上偏差剛好為 0（軸不會比公稱大）。</li>
+<li>孔：A→H 在零線上方越來越近；J、K、M、N、P…往下移，孔越來越小（越緊）。</li>
+<li>軸：a→h 在零線下方越來越近；j、k、m、n、p、r、s…往上移，軸越來越大（越緊）。</li>
+<li><b>JS / js</b>：公差帶對稱跨在零線兩側。</li>
+</ul>
+</div>
+<div class="box formula">
+<div class="box-title">IT 公差值（IT5–IT18 的公式基礎）</div>
+$$ i = 0.45\sqrt[3]{D} + 0.001D\ [\mu\text{m}],\qquad \text{IT7} \approx 16i,\ \text{IT8} \approx 25i,\ \text{IT9} \approx 40i $$
+<div class="where">\(D\)：尺寸區間上下界的幾何平均 [mm]。實務上直接查 ISO 286-2 表格（本站互動圖即用表格值），公式只是幫助理解「尺寸越大公差越大，但不是線性」。</div>
+<div class="src">來源：ISO 286-1:2010。</div>
+</div>
+</section>
+
+<section>
+<h2 id="visual">公差帶與三種配合</h2>
+<div data-widget="fitVisualizer"></div>
+<table>
+<tr><th>配合</th><th>條件</th><th>組裝</th><th>用途</th></tr>
+<tr><td>間隙配合 clearance</td><td>孔最小 ≥ 軸最大</td><td>手推入</td><td>轉動、滑動、可拆定位</td></tr>
+<tr><td>過渡配合 transition</td><td>兩者重疊</td><td>輕敲或輕壓</td><td>精確定位，可拆但不鬆</td></tr>
+<tr><td>干涉配合 interference</td><td>孔最大 ≤ 軸最小</td><td>壓入、熱套、冷縮</td><td>傳遞扭矩、永久固定</td></tr>
+</table>
+<h3 id="basis">孔基制與軸基制</h3>
+<p><b>孔基制（hole basis）</b>：孔固定用 H，改變軸的字母來得到不同配合。因為孔比較難加工、需要鉸刀或塞規等專用工具，固定孔的公差可以減少工具種類，所以最常用。<b>軸基制（shaft basis）</b>：軸固定用 h，改孔。用在一根拉拔光軸上要裝多種配合的零件，或購入件的軸已固定（例如定位銷外徑是 m6，或軸承外徑視為 h 系列）。</p>
+<h3 id="preferred">常用配合速查（孔基制）</h3>
+<table>
+<tr><th>配合</th><th>種類</th><th>典型用途</th></tr>
+<tr><td>H11/c11、H9/d9</td><td>大間隙</td><td>粗定位、溫差大的位置</td></tr>
+<tr><td>H8/f7</td><td>轉動</td><td>軸套、油潤滑的轉動</td></tr>
+<tr><td>H7/g6</td><td>精密滑動</td><td>可手動滑動的精密導引、伸縮花鍵外徑</td></tr>
+<tr><td>H7/h6</td><td>定位間隙</td><td>可拆的精密定位，最小間隙 0</td></tr>
+<tr><td>H7/k6</td><td>過渡</td><td>齒輪、聯軸器、軸承內環（一般負載）</td></tr>
+<tr><td>H7/n6</td><td>過渡（緊）</td><td>需壓入的定位</td></tr>
+<tr><td>H7/p6</td><td>輕壓入</td><td>襯套壓入座孔、定位銷</td></tr>
+<tr><td>H7/s6、H7/u6</td><td>中/重壓入</td><td>熱套、永久傳扭矩</td></tr>
+</table>
+<p class="chapter-meta">依 ISO 286-1 附錄的優先配合整理；c11、d9、u6 等本站計算器未收錄。</p>
+</section>
+
+<section>
+<h2 id="it">IT 等級、加工與成本</h2>
+<div data-widget="itGradeChart"></div>
+<p>經驗法則：IT7 的孔通常需要<b>鉸孔或精搪</b>，IT6 的軸通常需要<b>精車＋研磨</b>或很穩定的精車。每往緊一級，加工時間、量具與不良率都會上升。所以圖面上只有軸承座、定位銷孔、配合面才給 IT6–IT7，其他用一般公差。</p>
+</section>
+
+<section>
+<h2 id="bearing">軸承的配合</h2>
+<p>軸承是「已經做好的零件」：內徑與外徑的公差由軸承廠決定（通常是對稱偏負的專用公差帶，比 h 系列還窄）。所以我們只選<b>軸</b>和<b>座孔</b>的公差。</p>
+<div data-widget="bearingFitGuide"></div>
+<div class="box note">
+<div class="box-title">為什麼「旋轉的環要過盈」？</div>
+<p>如果負載方向固定、內環在轉，內環上每一點都會輪流被壓。若內環和軸之間有間隙，內環會像行星一樣在軸上「滾」（爬行 creep），磨損軸面並產生金屬粉。過盈配合讓內環和軸變成一體，就不會爬行。外環不轉、負載方向固定，壓的永遠是同一區域，所以可以較鬆，方便組裝與讓自由端軸向滑動。</p>
+</div>
+</section>
+
+<section>
+<h2 id="drawing">圖面標註與量測</h2>
+<ul>
+<li>零件圖：<code>Ø20 H7</code> 或 <code>Ø20 H7 (+0.021 / 0)</code> 或直接寫極限尺寸 <code>Ø20.021 / Ø20.000</code>。給加工廠時建議三種擇一並一致，學生車隊常用「代號＋偏差」最清楚。</li>
+<li>組立圖：<code>Ø20 H7/k6</code> 表示孔 H7、軸 k6 的配合。</li>
+<li>沒標公差的尺寸依標題欄的一般公差，例如 <b>ISO 2768-mK</b>（m：線性尺寸中等；K：幾何公差等級）。</li>
+<li>量測：孔用<b>塞規（通/止規 go/no-go）</b>或內徑量表；軸用分厘卡或環規。IT7 以下的孔用游標卡尺量不準。</li>
+</ul>
+<h3 id="stack">公差累積（stack-up）</h3>
+<p>多個零件串起來時，誤差會累加。例如軸承跨距 = 殼體長度 − 兩個軸承座深度 − 墊片厚度。最差情況（worst case）是所有公差直接相加；統計法（RSS）是 \(\sqrt{\sum t_i^2}\)，適合大量生產。學生車隊件數少，建議用最差情況，再用<b>墊片或可調螺帽</b>吸收剩餘誤差。</p>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>每個配合面都有明確的功能（轉動、滑動、定位、傳扭）並選對配合種類</li>
+<li>軸承配合依旋轉環與負載大小選擇，並考慮鋁座熱膨脹</li>
+<li>只在需要的地方給 IT6–IT7，其他用一般公差</li>
+<li>過盈配合有計算傳遞扭矩與組裝方式（壓入力、加熱溫度）</li>
+<li>累積公差最差情況下仍能組裝並符合間隙預算</li>
+<li>量測方式與量具已確認（加工廠有沒有這個塞規）</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>所有尺寸都標 ±0.01，加工報價翻倍，而且真正重要的尺寸反而沒被注意。</li>
+<li>孔和軸都標 H7 / h7，以為是「緊配合」，其實是間隙配合。</li>
+<li>座孔做成過盈又沒算游隙減少，軸承裝進去變很緊、轉不順。</li>
+<li>軸承外環在鋁座孔內用 H7，熱態外環滑轉磨出間隙。</li>
+<li>CAD 模型直接畫成公稱尺寸、沒有在圖面上標公差，加工廠只能猜。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=e2DR1ssnGMo" target="_blank" rel="noopener">H7/g6 Fit Explained: ISO 286 Hole and Shaft Tolerances, Step by Step</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=rXQgJcBlaj0" target="_blank" rel="noopener">Hole Basis and Shaft Basis System Simply Explained</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=o0_xv-xKprE" target="_blank" rel="noopener">Limits, Fits &amp; Tolerances – #5minFriday</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://amesweb.info/fits-tolerances/iso-preferred-fits-tolerances-calculator.aspx" target="_blank" rel="noopener">AmesWeb：ISO Preferred Fits Calculator（可對照本站數值）</a><span class="tag">英文</span></li>
+<li><a href="https://engineersedge.com/calculators/mechanical-tolerances/table_hole_tolerances.htm" target="_blank" rel="noopener">Engineers Edge：Metric Hole Tolerances per ISO 286</a><span class="tag">英文</span></li>
+<li><a href="https://www.trelleborg.com/en/seals/resources/design-support-and-engineering-tools/iso-fits-and-limits" target="_blank" rel="noopener">Trelleborg：ISO Fits &amp; Limits 查詢工具</a><span class="tag">英文</span></li>
+<li><a href="https://eshop.ntn-snr.com/bearing_fits" target="_blank" rel="noopener">NTN-SNR：Bearing fits</a><span class="tag">英文</span></li>
+<li><a href="https://www.iso.org/standard/54915.html" target="_blank" rel="noopener">ISO 286-1:2010 標準頁面</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/fits.js"></script>
+<script src="../assets/js/widgets/ch07.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

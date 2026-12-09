@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08. 幾何公差與表面粗糙度｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="8">
+<main><article class="content">
+<p class="chapter-meta">第 8 章</p>
+<h1>幾何公差與表面粗糙度<span class="en">GD&T & Surface Finish</span></h1>
+<section class="concept">
+<h2 id="why">尺寸公差不夠用的時候</h2>
+<p>第 7 章的 H7 / k6 只管「直徑有多大」。但一個孔可以直徑完全合格，卻是<b>橢圓的</b>、<b>歪的</b>、或<b>位置偏掉</b>。軸承座如果歪 0.05 mm，軸承內外環就會被迫傾斜，轉起來卡卡、壽命大減。幾何公差（GD&amp;T，Geometric Dimensioning and Tolerancing）就是用來管「形狀、方向、位置、跳動」的語言，規範在 <b>ISO 1101</b>（美系為 ASME Y14.5）。</p>
+<details class="prereq"><summary>先備：基準是什麼？</summary>
+<p><b>基準（datum）</b>是量測時的「參考起點」，圖面上用一個塗黑三角形加方框字母（A、B、C）標在某個面或軸線上。例如「對基準 A 垂直 0.02」意思是：把零件靠在 A 面上量，這個面要落在兩片距離 0.02 mm、且垂直於 A 的平行面之間。</p>
+</details>
+</section>
+
+<section class="concept">
+<h2 id="categories">四大類幾何公差</h2>
+<table>
+<tr><th>類別</th><th>項目</th><th>英文</th><th>需要基準？</th><th>轉向系統常見用途</th></tr>
+<tr><td rowspan="4">形狀 form</td><td>真直度</td><td>straightness</td><td>否</td><td>長軸、齒條桿</td></tr>
+<tr><td>平面度</td><td>flatness</td><td>否</td><td>安裝面、法蘭面</td></tr>
+<tr><td>真圓度</td><td>roundness / circularity</td><td>否</td><td>軸承座孔、軸頸（單一截面）</td></tr>
+<tr><td>圓柱度</td><td>cylindricity</td><td>否</td><td>軸承座孔、軸頸（整段長度）</td></tr>
+<tr><td rowspan="3">方向 orientation</td><td>垂直度</td><td>perpendicularity</td><td>是</td><td>軸承擋肩、法蘭面對軸線</td></tr>
+<tr><td>平行度</td><td>parallelism</td><td>是</td><td>兩安裝面、齒條導槽</td></tr>
+<tr><td>傾斜度</td><td>angularity</td><td>是</td><td>傘齒輪安裝面、斜孔</td></tr>
+<tr><td rowspan="3">位置 location</td><td>位置度</td><td>position</td><td>是</td><td>螺栓孔圖、銷孔</td></tr>
+<tr><td>同心度 / 同軸度</td><td>concentricity / coaxiality</td><td>是</td><td>兩端軸承座孔</td></tr>
+<tr><td>對稱度</td><td>symmetry</td><td>是</td><td>鍵槽、齒條齒對稱</td></tr>
+<tr><td rowspan="2">跳動 runout</td><td>圓跳動</td><td>circular runout</td><td>是</td><td>齒輪外徑、軸頸</td></tr>
+<tr><td>全跳動</td><td>total runout</td><td>是</td><td>軸承軸頸、擋肩端面</td></tr>
+</table>
+<p>（另有輪廓度 profile of a line / surface，可同時管形狀與位置，常用在複雜外形；入門先熟悉上面四類即可。）</p>
+<div data-widget="gdtZones"></div>
+</section>
+
+<section class="concept">
+<h2 id="fcf">怎麼讀公差框格</h2>
+<p>一個幾何公差寫在<b>公差框格（feature control frame）</b>裡，由左到右是：符號 ｜ 公差值（Ø 表示圓柱形公差區）｜ 基準 A、B、C（依優先順序）。</p>
+<table>
+<tr><th>框格</th><th>讀法</th></tr>
+<tr><td><code>⊥ | 0.02 | A</code></td><td>此面對基準 A 的垂直度 0.02 mm：面要落在兩片相距 0.02、垂直於 A 的平行平面之間。</td></tr>
+<tr><td><code>⌖ | Ø0.1 Ⓜ | A | B</code></td><td>孔軸線要落在直徑 0.1 的圓柱內，圓柱位置由 A、B 決定；Ⓜ 表示最大實體條件，孔越大可得的額外公差越多。</td></tr>
+<tr><td><code>↗ | 0.03 | A-B</code></td><td>以 A、B 兩段軸頸共同軸線為基準，旋轉一圈量表擺幅不超過 0.03 mm。</td></tr>
+</table>
+<div class="box note">
+<div class="box-title">最大實體條件 MMC（Ⓜ）的直覺</div>
+<p>孔在<b>最小</b>、軸在<b>最大</b>時是「最難裝」的狀態。只有在這個狀態下位置度才需要最嚴；孔做大一點時，位置偏一點也還裝得進去，所以標準允許把多出來的尺寸差加到位置公差上（bonus tolerance）。螺栓孔圖常用 Ⓜ 降低成本；但<b>軸承座這類功能面不要用 Ⓜ</b>，因為它需要的是真正的對準，不是「裝得進去」。</p>
+</div>
+</section>
+
+<section>
+<h2 id="runout">跳動：最常用、最好量</h2>
+<p>跳動是把零件架在基準上（V 型枕或兩頂心），旋轉一圈，看量表指針最大值減最小值（TIR，total indicator reading）。它同時包含了真圓度誤差和偏心，所以<b>一個跳動公差就能管住旋轉件的大部分問題</b>，而且加工廠用一支量表就量得到。</p>
+<div data-widget="runoutDial"></div>
+<div class="box formula">
+<div class="box-title">偏心與跳動的關係</div>
+$$ \text{TIR} \approx 2e + \Delta_{\text{round}} $$
+<div class="where">\(e\)：量測截面中心相對基準軸線的偏心量 [mm]；\(\Delta_{\text{round}}\)：該截面的真圓度誤差 [mm]。純偏心的圓旋轉一圈，量表讀數變化是 \(2e\)。</div>
+<div class="src">來源：ISO 1101:2017 圓跳動定義；推導為幾何關係（偏心圓在固定方向的投影 \(e\cos\theta\) 的峰對峰值）。</div>
+</div>
+</section>
+
+<section>
+<h2 id="bearing-seat">軸承座的典型幾何公差</h2>
+<p>軸承廠型錄都會附「軸與座孔的幾何公差建議」。以一般精度（P0 / Normal）的深溝或角接觸滾珠軸承為例，常見建議值如下：</p>
+<table>
+<tr><th>部位</th><th>建議項目</th><th>建議等級</th><th>Ø20 量級時約</th></tr>
+<tr><td>軸頸</td><td>圓柱度</td><td>IT5/2 ～ IT6/2</td><td>0.003 ～ 0.007 mm</td></tr>
+<tr><td>座孔</td><td>圓柱度</td><td>IT6/2 ～ IT7/2</td><td>0.007 ～ 0.011 mm</td></tr>
+<tr><td>軸擋肩</td><td>全跳動（對軸線）</td><td>IT5 ～ IT6</td><td>0.009 ～ 0.013 mm</td></tr>
+<tr><td>座孔擋肩</td><td>全跳動（對孔軸線）</td><td>IT6 ～ IT7</td><td>0.013 ～ 0.021 mm</td></tr>
+<tr><td>兩端座孔</td><td>同軸度</td><td>依軸承容許傾斜角</td><td>深溝珠約 2′～10′</td></tr>
+</table>
+<p class="small">資料依據：SKF《Rolling bearings》型錄 “Tolerances for bearing seats and abutments” 表；IT 值取自 ISO 286 Ø18–30 區間（IT5 9 µm、IT6 13 µm、IT7 21 µm）。實際值以你選用的軸承型錄為準。</p>
+<h3 id="practical">學生車隊的實際做法</h3>
+<ul>
+<li>兩端軸承座<b>同一次裝夾加工</b>（一刀通），同軸度自然就好；分兩邊翻面加工最容易出問題。</li>
+<li>擋肩端面和座孔<b>同一次車出來</b>，垂直度靠機台保證，不用另外標很嚴的數字。</li>
+<li>圖面上真正需要標的通常只有：座孔尺寸公差、座孔圓柱度、擋肩對孔軸線的跳動或垂直度、兩孔同軸度。</li>
+<li>其他尺寸靠標題欄的一般公差 <b>ISO 2768-mK</b>。K 級的垂直度一般公差在較短邊長 ≤100 mm 時是 0.4 mm，遠比軸承需要的鬆，所以功能面一定要另外標註。</li>
+</ul>
+</section>
+
+<section>
+<h2 id="roughness">表面粗糙度</h2>
+<p>幾何公差管「大範圍的形狀」，表面粗糙度管「微米級的刀痕起伏」。最常用的參數：</p>
+<table>
+<tr><th>參數</th><th>定義</th><th>直覺</th></tr>
+<tr><td>Ra</td><td>輪廓偏離中線的算術平均高度</td><td>最常用，但對尖峰不敏感</td></tr>
+<tr><td>Rz</td><td>取樣長度內最高峰到最深谷的平均（5 段平均）</td><td>反映最差的刀痕，約 Ra 的 4～7 倍</td></tr>
+</table>
+<div class="box formula">
+<div class="box-title">Ra 的定義與車削理論粗糙度</div>
+$$ R_a = \frac{1}{l}\int_0^l |z(x)|\,dx \qquad R_{z,\text{th}} \approx \frac{f^2}{8r_\varepsilon} $$
+<div class="where">\(z(x)\)：輪廓相對中線的高度 [µm]；\(l\)：評估長度 [mm]；\(f\)：車削進給 [mm/rev]；\(r_\varepsilon\)：刀尖圓弧半徑 [mm]。例：\(f=0.1\)、\(r_\varepsilon=0.4\) → \(R_z \approx 0.0031\) mm ≈ 3.1 µm，Ra 約 0.8 µm。</div>
+<div class="src">來源：ISO 21920-2（取代 ISO 4287）參數定義；車削理論粗糙度公式見 Kalpakjian &amp; Schmid, <i>Manufacturing Engineering and Technology</i>。</div>
+</div>
+<div data-widget="roughnessProfile"></div>
+<table>
+<tr><th>部位</th><th>建議 Ra [µm]</th><th>常見加工</th></tr>
+<tr><td>軸承軸頸（旋轉內環）</td><td>0.4 ～ 0.8</td><td>精車 + 研磨</td></tr>
+<tr><td>軸承座孔</td><td>0.8 ～ 1.6</td><td>精車 / 精搪</td></tr>
+<tr><td>擋肩端面</td><td>1.6 ～ 3.2</td><td>精車</td></tr>
+<tr><td>油封接觸面</td><td>0.2 ～ 0.8（且無螺旋刀痕）</td><td>研磨（插入式）</td></tr>
+<tr><td>一般非配合面</td><td>3.2 ～ 6.3</td><td>一般車、銑</td></tr>
+</table>
+<p>圖面符號：✓ 形勾號上方寫 Ra 值；勾上加橫線表示「必須去除材料」，加圓圈表示「不可去除材料」。粗糙度要求越嚴，成本越高；Ra 0.4 以下通常就要研磨。</p>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>每個功能面（軸承座、擋肩、齒輪安裝面）都有明確的基準與幾何公差</li>
+<li>基準選的是「實際安裝時靠的那個面或軸線」</li>
+<li>兩端軸承座可以一次裝夾加工，或已標同軸度並確認加工廠做得到</li>
+<li>旋轉件標跳動，因為最好量、最貼近功能</li>
+<li>粗糙度只在配合面標嚴，其他交給一般值</li>
+<li>標題欄寫明一般公差（如 ISO 2768-mK）</li>
+<li>每個幾何公差都想過：加工廠用什麼量？</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>幾何公差比尺寸公差還寬（例：座孔 H7 公差 0.021，圓柱度卻標 0.05），等於沒標。</li>
+<li>基準選了零件上一個不穩定、不是安裝面的小面，量測時無法重現。</li>
+<li>每個面都標 0.01 的平面度，加工與檢驗成本暴增。</li>
+<li>以為尺寸合格就代表形狀合格（ISO 8015 獨立原則：尺寸與形狀分開管）。</li>
+<li>粗糙度寫 Ra 0.1 給一般 CNC 廠，實際上需要研磨或拋光。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=47TWEy1QQ-Q" target="_blank" rel="noopener">GD&amp;T 入門概覽</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=x6w2DNRuTVc" target="_blank" rel="noopener">GD&amp;T 符號與公差區解說</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=gKCbsWXam8M" target="_blank" rel="noopener">如何量測跳動（量表實作）</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=bBP0_2d0YQM" target="_blank" rel="noopener">表面粗糙度 Ra / Rz 解說</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.gdandtbasics.com/category/gdt-symbols/" target="_blank" rel="noopener">GD&amp;T Basics：各符號詳解</a><span class="tag">英文</span></li>
+<li><a href="https://www.autodesk.com/products/fusion-360/blog/gdt-symbols-chart/" target="_blank" rel="noopener">Autodesk：GD&amp;T Symbols Chart</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Geometric_dimensioning_and_tolerancing" target="_blank" rel="noopener">Wikipedia：Geometric dimensioning and tolerancing</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Surface_roughness" target="_blank" rel="noopener">Wikipedia：Surface roughness</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/widgets/ch08.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
