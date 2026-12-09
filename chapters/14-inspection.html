@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14. 量測、檢驗與驗證｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="14">
+<main><article class="content">
+<p class="chapter-meta">第 14 章</p>
+<h1>量測、檢驗與驗證<span class="en">Inspection & Validation</span></h1>
+<section class="concept">
+<h2 id="why">設計完成 ≠ 零件合格</h2>
+<p>零件回來之後要<b>量測</b>（尺寸、幾何公差對不對）、組裝後要<b>驗證</b>（自由間隙、剛性、作動範圍），最後要通過<b>技術檢查（Technical Inspection）</b>。這一章整理量具、量測方法與轉向系統的驗證項目。</p>
+</section>
+
+<section class="concept">
+<h2 id="gauges">量具一覽</h2>
+<table>
+<tr><th>量具</th><th>英文</th><th>解析度</th><th>適合量</th><th>注意</th></tr>
+<tr><td>游標／數位卡尺</td><td>caliper</td><td>0.01–0.02 mm</td><td>外徑、內徑、深度、一般尺寸</td><td>不適合 IT7 以下的配合尺寸</td></tr>
+<tr><td>分厘卡</td><td>micrometer</td><td>0.001–0.01 mm</td><td>軸徑、厚度</td><td>用棘輪控制量測力；先歸零</td></tr>
+<tr><td>內徑分厘卡／缸徑規</td><td>bore gauge</td><td>0.001–0.01 mm</td><td>軸承座孔、圓度</td><td>需以環規或分厘卡校正</td></tr>
+<tr><td>塞規（通／止）</td><td>plug gauge (go/no-go)</td><td>—</td><td>H7 孔是否合格</td><td>快速、無判讀誤差；每個公差一支</td></tr>
+<tr><td>量表＋磁座</td><td>dial indicator</td><td>0.001–0.01 mm</td><td>跳動、平面度、背隙</td><td>測頭垂直被測面</td></tr>
+<tr><td>螺紋規</td><td>thread gauge</td><td>—</td><td>螺距、螺紋通止</td><td>鋁件螺紋檢查是否滑牙</td></tr>
+<tr><td>三次元量床</td><td>CMM</td><td>~0.002 mm</td><td>位置度、同軸度、複雜幾何</td><td>學校或廠商有，需預約</td></tr>
+<tr><td>表面粗糙度計</td><td>profilometer</td><td>0.01 µm</td><td>Ra、Rz</td><td>沒有時可用比較樣板</td></tr>
+<tr><td>數位角度計／傾角儀</td><td>inclinometer</td><td>0.1°</td><td>方向盤角度、自由間隙</td><td>手機 App 只適合粗估</td></tr>
+<tr><td>扭力扳手</td><td>torque wrench</td><td>±3–4%</td><td>螺栓鎖緊、轉向扭矩</td><td>用完歸到最低刻度存放</td></tr>
+</table>
+<p>原則：<b>量具解析度要比公差小 10 倍</b>。H7 Ø20 公差 21 µm，就需要 0.002 mm 級的量具（內徑量表或塞規），卡尺量不出來。</p>
+</section>
+
+<section>
+<h2 id="freeplay">自由間隙：怎麼量、從哪來</h2>
+<div class="box formula">
+<div class="box-title">各項間隙換算成方向盤角度</div>
+$$ \theta_{gear} = \frac{j}{d/2}\cdot\frac{180}{\pi},\qquad \theta_{rack} = \frac{x}{\pi m z}\cdot 360,\qquad \theta_{total} = \theta_{gear} + n\,\theta_{UJ} + \theta_{spline} + \theta_{rack} \le 7^\circ $$
+<div class="where">\(j\)：節圓上的圓周背隙 [mm]；\(d = mz\)：小齒輪節圓直徑 [mm]；\(x\)：齒條或拉桿的軸向間隙 [mm]；\(n\)：萬向接頭數；\(\theta_{UJ}\)、\(\theta_{spline}\)：各接頭的角度間隙 [°]。此換算假設小齒輪與方向盤轉速比 1:1（中間有齒輪箱則要乘以速比）。</div>
+<div class="src">來源：FS Rules 2027 T 2.8.4（7° 限制）；背隙換算見第 2 章與 ISO 21771 圓周背隙定義。</div>
+</div>
+<div data-widget="freePlayTest"></div>
+<h3 id="procedure">量測步驟</h3>
+<ol>
+<li>車輛停在地上（輪胎著地），前輪用治具或請人固定，避免車輪轉動。</li>
+<li>方向盤裝上角度計（或在方向盤與儀表板貼角度刻度）。</li>
+<li>輕輕往左轉到感覺有阻力（間隙吃完）→ 歸零 → 往右轉到有阻力 → 讀數就是總自由間隙。</li>
+<li>重複 3 次取平均；在直行、左打滿、右打滿三個位置都量（齒條中段與兩端的背隙可能不同）。</li>
+<li>超過 4° 時，用量表逐段量：小齒輪軸、萬向接頭前後、齒條端，找出最大的來源。</li>
+</ol>
+</section>
+
+<section>
+<h2 id="stiffness">剛性與變形檢查</h2>
+<p>FS T 2.8.4 也要求轉向系統在駕駛正常施力下<b>不能有過大變形</b>，技術檢查官會坐進車裡用力轉方向盤觀察。自主驗證方法：</p>
+<ul>
+<li>前輪固定，在方向盤上用扭力扳手（或彈簧秤 × 力臂）施加例如 20–40 N·m，量方向盤轉角 → 轉向剛性 \(k = T/\theta\)。</li>
+<li>同時用量表觀察齒條殼固定點、轉向柱支架是否有可見位移。</li>
+<li>變形大的位置通常是：薄壁支架、單側支撐的長轉向柱、齒條殼的固定螺栓。</li>
+</ul>
+</section>
+
+<section class="fsrule">
+<h2 id="tech">技術檢查轉向相關項目（FS Rules 2027）</h2>
+<table>
+<tr><th>條文</th><th>檢查內容</th></tr>
+<tr><td>T 2.8.1–2</td><td>不可用鋼索或皮帶；方向盤必須機械式直接驅動前輪</td></tr>
+<tr><td>T 2.8.3</td><td>齒條上要有正向限位（positive stops），避免連桿卡死、輪胎碰到其他零件；靜止時也要能轉向</td></tr>
+<tr><td>T 2.8.4</td><td>自由間隙總和 ≤ 7°（方向盤處量測），不可有過大變形</td></tr>
+<tr><td>T 2.8.5</td><td>方向盤要有快拆，戴手套在正常坐姿可操作</td></tr>
+<tr><td>T 2.8.6</td><td>方向盤在任何位置都不得在前環（front hoop）後方超過 250 mm</td></tr>
+<tr><td>T 2.8.7–8</td><td>方向盤外緣連續、近圓或近橢圓、不可有內凹；任何角度下頂部不高於前環頂面</td></tr>
+<tr><td>T 2.8.9</td><td>齒條須機械固定於主結構，所有固定件須在翻滾保護包絡內</td></tr>
+<tr><td>T 2.8.10</td><td>方向盤到齒條之間的接合須為機械式且可目視檢查</td></tr>
+<tr><td>T 10</td><td>所有轉向螺栓符合關鍵螺栓規定、正鎖緊、至少露出 2 牙（第 9 章）</td></tr>
+</table>
+</section>
+
+<section>
+<h2 id="assembly">組裝與文件</h2>
+<ul>
+<li><b>組裝順序表</b>：哪個先壓入、哪個先鎖，例如「軸承壓入殼體 → 裝扣環 → 裝軸 → 調墊片 → 量背隙 → 鎖螺帽 → 綁保險絲」。</li>
+<li><b>扭矩記錄</b>：每顆關鍵螺栓的規定扭矩、潤滑狀態、鎖完後用油漆筆畫<b>防鬆標記線（torque stripe）</b>，鬆動一眼看得出來。</li>
+<li><b>量測紀錄</b>：配合尺寸、背隙、自由間隙實測值，與設計值對照，作為下一代設計的依據。</li>
+<li><b>定期檢查</b>：測試日之後重新量自由間隙與檢查標記線，磨耗會讓間隙增加。</li>
+</ul>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>每個關鍵尺寸都知道要用什麼量具量，量具解析度 ≤ 公差 / 10</li>
+<li>設計階段已估算自由間隙總和，並有調整手段（墊片、偏心、預壓）</li>
+<li>齒條限位、方向盤位置與高度符合 T 2.8</li>
+<li>有組裝順序表與扭矩表，關鍵螺栓有防鬆標記</li>
+<li>組裝後實測自由間隙與剛性並記錄</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>用卡尺量 H7 孔，判定合格，結果軸承裝不進去或太鬆。</li>
+<li>只在直行位置量自由間隙，打滿時齒條磨耗區的背隙更大。</li>
+<li>萬向接頭用便宜品，每個 1° 以上間隙，兩個就吃掉 30% 預算。</li>
+<li>限位做在轉向柱上而不是齒條上，不符 T 2.8.3。</li>
+<li>技術檢查前一晚才組裝，沒時間量測與修正。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=6PpKESSjJAY" target="_blank" rel="noopener">量表使用方法</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=j3zX-kVAYJI" target="_blank" rel="noopener">分厘卡讀法</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=gKCbsWXam8M" target="_blank" rel="noopener">量測跳動</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Coordinate-measuring_machine" target="_blank" rel="noopener">Wikipedia：Coordinate-measuring machine</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Go/no-go_gauge" target="_blank" rel="noopener">Wikipedia：Go/no-go gauge</a><span class="tag">英文</span></li>
+<li><a href="https://www.formulastudent.de/fsg/rules/" target="_blank" rel="noopener">Formula Student Germany：Rules</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/steer.js"></script>
+<script src="../assets/js/widgets/ch14.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
