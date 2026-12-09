@@ -121,7 +121,8 @@ details.prereq summary{cursor:pointer;font-weight:600;color:var(--info)}
 .widget .w-warn.show{display:block}
 .widget .w-warn.good{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
 .widget svg.w-svg{display:block;width:100%;height:auto;background:var(--panel2);border-radius:8px;touch-action:none}
-.widget svg text{fill:var(--text);font-family:var(--font)}
+.widget svg text{font-family:var(--font)}
+.widget svg text:not([fill]){fill:var(--text)}
 .widget .w-err{color:var(--warn);font-family:var(--mono)}
 /* 首頁 */
 .hero{padding:1.5rem 0 .5rem}

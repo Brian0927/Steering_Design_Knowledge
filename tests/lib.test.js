@@ -133,3 +133,14 @@ test('materials.massForTension: same load, mass ratio steel 4130 vs 7075 = (ρ/�
   const a = materials.get('al7075'), s = materials.get('4130');
   near(materials.relativeMass(s, a, 'tension'), (7.85 / 460) / (2.81 / 503), 1e-9);
 });
+
+// ---- final review fixes ----
+test('steer.turnRadius: rear-axle centre radius = L/tan δo − t/2 (δo=20°, L=1530, t=1200 → 3.604 m)', () => {
+  near(steer.turnRadius(20, 1530, 1200), 1530 / Math.tan(20 * Math.PI / 180) - 600, 1e-9);
+  near(steer.turnRadius(20, 1530, 1200), 3603.6, 0.1);
+});
+test('bearing.l10Revs rejects non-positive C or P instead of returning NaN/Infinity', () => {
+  assert.throws(() => bearing.l10Revs(-5, 1, 10 / 3), RangeError);
+  assert.throws(() => bearing.l10Revs(10, 0), RangeError);
+  assert.throws(() => bearing.l10Revs(0, 1), RangeError);
+});

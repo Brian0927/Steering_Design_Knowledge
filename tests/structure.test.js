@@ -87,3 +87,16 @@ test('search index is generated, up to date and included before site.js on every
     assert.ok(i > 0 && i < j, p + ' must include search-index.js before site.js');
   }
 });
+
+test('ch10 washer bearing-area criterion reads A_p ≥ F_max / p_G', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../chapters/10-washers-bushings.html'), 'utf8');
+  assert.ok(html.includes('\\ge \\frac{F_{max}}{p_G}'), 'expected A_p \\ge F_max/p_G');
+  assert.ok(!html.includes('\\le \\frac{F_{max}}{p_G}'));
+});
+
+test('FS rule summaries: T 2.8.9 names stationary steering parts; ch01 free-play row points to ch02 budget', () => {
+  const ch14 = fs.readFileSync(path.join(__dirname, '../chapters/14-inspection.html'), 'utf8');
+  assert.ok(ch14.includes('所有靜止的轉向零件須在翻滾保護包絡內'));
+  const ch01 = fs.readFileSync(path.join(__dirname, '../chapters/01-overview.html'), 'utf8');
+  assert.ok(ch01.includes('間隙預算、剛性設計（第 2、14 章）'));
+});

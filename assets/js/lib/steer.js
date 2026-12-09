@@ -10,7 +10,9 @@
   }
   /** 節圓上的圓周背隙 j（mm）在小齒輪軸上造成的角度間隙 = j/(d/2) */
   function freePlayDeg(backlashMm, pinionPitchDiam) { return deg(backlashMm / (pinionPitchDiam / 2)); }
-  const M = { rackTravel, ackermannInner, freePlayDeg };
+  /** 轉彎中心到後軸中心的半徑：外側輪距轉彎中心 L/tan δo，後軸中心再往內 t/2 */
+  function turnRadius(outerDeg, wheelbase, track) { return wheelbase / Math.tan(rad(outerDeg)) - track / 2; }
+  const M = { rackTravel, ackermannInner, freePlayDeg, turnRadius };
   (root.SDK = root.SDK || {}).steer = M;
   if (typeof module !== 'undefined') module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

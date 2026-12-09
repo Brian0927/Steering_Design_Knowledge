@@ -115,12 +115,13 @@
   SDK.registerWidget('moduleSelector', function (el) {
     ui.header(el, '模數選擇器', '固定扭矩、齒數、齒寬比 b/m 與材料，看彎曲與接觸安全係數隨模數變化，找出最小可用的標準模數。');
     const svg = ui.svg(el, 760, 300), c = ui.controls(el), o = ui.outputs(el), warn = ui.warn(el);
-    const P = { T: 65, z: 14, bm: 8, mat: 'hard', SFt: 1.5, KN: 1.3 };
+    const P = { T: 65, z: 14, bm: 8, mat: 'hard', SFt: 1.5, KN: 1.0 };
     ui.slider(c, { label: '設計扭矩 T', min: 10, max: 150, value: 65, unit: 'N·m', onInput: v => { P.T = v; draw(); } });
     ui.slider(c, { label: '齒數 z', min: 12, max: 30, value: 14, onInput: v => { P.z = v; draw(); } });
     ui.slider(c, { label: '齒寬比 b/m', min: 6, max: 16, value: 8, onInput: v => { P.bm = v; draw(); } });
     ui.select(c, { label: '材料（小齒輪與齒條相同）', options: matOpts, value: 'hard', onChange: v => { P.mat = v; draw(); } });
     ui.slider(c, { label: '目標安全係數', min: 1, max: 3, step: 0.1, value: 1.5, fmt: v => v.toFixed(1), onInput: v => { P.SFt = v; draw(); } });
+    ui.slider(c, { label: '壽命係數 Y_N = Z_N（無依據請用 1.0）', min: 1, max: 1.5, step: 0.05, value: 1.0, fmt: v => v.toFixed(2), onInput: v => { P.KN = v; draw(); } });
     const rM = ui.readout(o, '建議最小標準模數'), rD = ui.readout(o, '節圓 d / 齒寬 b'), rC = ui.readout(o, 'C-factor');
     const g = ui.s('g', {}, svg);
     const MODS = [1, 1.25, 1.5, 2, 2.5, 3, 4];

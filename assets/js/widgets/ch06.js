@@ -125,6 +125,11 @@
     function draw() {
       ui.clear(g);
       const Pd = Math.max(P.Fr, B.equivalentLoad({ Fr: P.Fr, Fa: P.Fa, X: P.X, Y: P.Y }));
+      if (!(P.C > 0) || !(P.C0 > 0) || !(P.X >= 0) || !(P.Y >= 0) || !(Pd > 0)) {
+        [rP, rL, rH, rS0].forEach(r => r.set('—'));
+        warn.set(!(Pd > 0) ? '負載為 0：壽命無限大，請輸入徑向力或軸向力。' : '請輸入正值：C、C0 必須大於 0，X、Y 不可為負。', false);
+        return;
+      }
       const L = B.l10Revs(P.C, Pd, P.type) / 1e6, Lh = B.l10Hours(P.C, Pd, P.rpm, P.type);
       const P0 = Math.max(P.Fr, 0.6 * P.Fr + 0.5 * P.Fa), s0 = P.C0 / P0;
       rP.set(Pd.toFixed(2) + ' kN'); rL.set(L < 1e4 ? L.toFixed(1) : L.toExponential(2)); rH.set(Lh < 1e6 ? Lh.toFixed(0) + ' h' : '> 10⁶ h'); rS0.set(s0.toFixed(2));

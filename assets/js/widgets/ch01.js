@@ -91,7 +91,7 @@
       ui.clear(g);
       const ideal = st.ackermannInner(P.d, P.L, P.t);
       const inner = P.d + (ideal - P.d) * P.pct / 100;
-      const R = P.L / Math.tan(P.d * Math.PI / 180) + P.t / 2; // 後軸中心到轉彎中心
+      const R = st.turnRadius(P.d, P.L, P.t); // 後軸中心到轉彎中心
       const scale = Math.min(0.11, 560 / (R + P.t));
       const xL = 120, xR = xL + P.t * scale, rearY = 360, frontY = rearY - P.L * scale;
       // 右轉：右輪為內側。車輪順時針轉 a，垂線方向 (cos a, sin a)

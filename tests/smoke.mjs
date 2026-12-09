@@ -36,12 +36,24 @@ for (const width of [1280, 375]) {
         missing: ws.filter(w => w.textContent.includes('widget not found')).map(w => w.dataset.widget),
         nan: /\bNaN\b|undefined/.test(document.body.innerText),
         overflow: document.documentElement.scrollWidth - window.innerWidth,
+        // 有 fill 屬性的 SVG 文字必須真的顯示該顏色（CSS 不可覆蓋）
+        badFill: (() => {
+          const t = [...document.querySelectorAll('.widget svg text[fill^="var(--"]')][0];
+          if (!t) return null;
+          const probe = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          probe.setAttribute('fill', t.getAttribute('fill')); t.ownerSVGElement.appendChild(probe);
+          const want = getComputedStyle(probe).fill; probe.remove();
+          return getComputedStyle(t).fill === want ? null : t.textContent + ' ' + getComputedStyle(t).fill + ' != ' + want;
+        })(),
+        silentFactor: [...document.querySelectorAll('[data-widget="moduleSelector"]')].some(w => !w.innerText.includes('壽命係數')),
       };
     });
     const probs = [...errs];
     if (r.empty.length) probs.push('empty widgets: ' + r.empty);
     if (r.missing.length) probs.push('missing widgets: ' + r.missing);
     if (r.nan) probs.push('page text contains NaN/undefined');
+    if (r.badFill) probs.push('SVG text fill overridden: ' + r.badFill);
+    if (r.silentFactor) probs.push('moduleSelector applies life factor without a visible control');
     if (width === 375 && r.overflow > 1) probs.push('horizontal overflow ' + r.overflow + 'px');
     if (probs.length) { failures++; console.log(`FAIL [${width}] ${c.file}\n  ` + probs.join('\n  ')); }
     else console.log(`ok   [${width}] ${c.file}`);
