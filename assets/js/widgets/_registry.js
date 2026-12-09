@@ -113,7 +113,7 @@
   ui.loop = function (el, fn) {
     let raf, last = performance.now(), visible = true, t = 0;
     if ('IntersectionObserver' in w) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(el);
-    const step = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (visible) { t += dt; fn(t, dt); } raf = requestAnimationFrame(step); };
+    const step = now => { const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; if (visible) { t += dt; fn(t, dt); } raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   };

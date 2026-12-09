@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const path = require('path');
 global.window = globalThis;
 const L = n => require(path.join(__dirname, '../assets/js/lib', n + '.js'));
-const bushing = L('bushing');
+const bushing = L('bushing'), materials = L('materials');
 const gear = L('gear'), fits = L('fits'), shaft = L('shaft'), bearing = L('bearing'), bolt = L('bolt'), steer = L('steer');
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ''} got ${a}, expected ${b}±${tol}`);
 
@@ -119,4 +119,17 @@ test('jointLoads: bolt takes C·P, members lose (1−C)·P, separation at Fi/(1�
 test('pressFit same steel a=10 b=12 c=20 δ=0.02 → p≈21.73 MPa, ID closes ≈0.0142 mm (Shigley 3-57)', () => {
   const r = bushing.pressFit({ a: 10, b: 12, c: 20, delta: 0.02, Ei: 200000, nui: 0.3, Eo: 200000, nuo: 0.3 });
   near(r.p, 21.728, 1e-3, 'p'); near(r.idClose, 0.014222, 1e-5, 'idClose');
+});
+
+// ---- materials (ch13) ----
+test('materials.index: 7075-T6 tension σy/ρ ≈ 179 kN·m/kg; beam bending σ^(2/3)/ρ; stiffness E/ρ', () => {
+  const m = materials.get('al7075');
+  near(materials.index(m, 'tension'), 503 / 2.81, 1e-9);
+  near(materials.index(m, 'beamStrength'), Math.pow(503, 2 / 3) / 2.81, 1e-9);
+  near(materials.index(m, 'stiffness'), 71.7 / 2.81, 1e-9);
+  assert.throws(() => materials.index(m, 'nope'), RangeError);
+});
+test('materials.massForTension: same load, mass ratio steel 4130 vs 7075 = (ρ/σ) ratio', () => {
+  const a = materials.get('al7075'), s = materials.get('4130');
+  near(materials.relativeMass(s, a, 'tension'), (7.85 / 460) / (2.81 / 503), 1e-9);
 });

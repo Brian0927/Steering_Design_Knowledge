@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12. 加工流程與機具｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="12">
+<main><article class="content">
+<p class="chapter-meta">第 12 章</p>
+<h1>加工流程與機具<span class="en">Machining Processes & Tools</span></h1>
+<section class="concept">
+<h2 id="why">從一塊料到一個零件</h2>
+<p>一個轉向零件的典型流程：<b>下料 → 粗加工 → （熱處理）→ 精加工 → 表面處理 → 檢驗 → 組裝</b>。先知道每一步用什麼機器、會做出什麼精度，設計時才知道哪些尺寸可以要求、哪些要求不切實際。</p>
+<table>
+<tr><th>步驟</th><th>常用機具</th><th>注意事項</th></tr>
+<tr><td>下料</td><td>帶鋸、圓鋸、雷射/水刀切割</td><td>留加工餘量（每面 1–3 mm）</td></tr>
+<tr><td>粗加工</td><td>CNC 銑床、車床</td><td>大刀快速去料，留 0.2–0.5 mm 精修</td></tr>
+<tr><td>熱處理</td><td>淬火回火、滲氮、固溶時效（鋁 T6）</td><td>會變形，精密面要熱處理後再精加工或研磨</td></tr>
+<tr><td>精加工</td><td>CNC、研磨機、鉸刀、搪刀</td><td>配合面、軸承座在此完成</td></tr>
+<tr><td>表面處理</td><td>陽極處理、黑染、鍍鋅、發黑</td><td>會改變尺寸，精密配合面要遮蔽或預留</td></tr>
+<tr><td>檢驗</td><td>卡尺、分厘卡、量表、塞規、三次元</td><td>見第 14 章</td></tr>
+</table>
+</section>
+
+<section>
+<h2 id="process">主要加工方式</h2>
+<div data-widget="processAnim"></div>
+<div class="box formula">
+<div class="box-title">切削速度、主軸轉速與進給</div>
+$$ V_c = \frac{\pi D n}{1000},\qquad n = \frac{1000\,V_c}{\pi D},\qquad v_f = f_z\, z\, n $$
+<div class="where">\(V_c\)：切削速度 [m/min]；\(D\)：車削時為工件直徑、銑削/鑽孔時為刀具直徑 [mm]；\(n\)：主軸轉速 [rpm]；\(v_f\)：銑削進給速度 [mm/min]；\(f_z\)：每刃進給 [mm/刃]；\(z\)：刃數。互動圖中的建議 \(V_c\) 是碳化鎢刀具的概略範圍，實際以刀具廠目錄為準。</div>
+<div class="src">來源：Sandvik Coromant <i>Metal cutting technology</i> 公式；Kalpakjian &amp; Schmid 第 23–24 章。</div>
+</div>
+<table>
+<tr><th>加工</th><th>典型精度</th><th>典型 Ra [µm]</th><th>轉向系統用途</th></tr>
+<tr><td>CNC 車削</td><td>IT7–IT9</td><td>0.8–3.2</td><td>軸、轉向柱、襯套、軸承座</td></tr>
+<tr><td>CNC 銑削</td><td>IT7–IT9</td><td>0.8–3.2</td><td>支架、齒輪箱殼體</td></tr>
+<tr><td>鑽孔</td><td>IT10–IT12</td><td>3.2–6.3</td><td>螺栓孔（間隙孔）</td></tr>
+<tr><td>鉸孔 / 搪孔</td><td>IT7–IT8</td><td>0.8–1.6</td><td>定位銷孔、軸承座孔</td></tr>
+<tr><td>研磨</td><td>IT5–IT6</td><td>0.1–0.8</td><td>軸承軸頸、硬化軸</td></tr>
+<tr><td>線切割 Wire EDM</td><td>IT6–IT8</td><td>0.4–1.6</td><td>齒條齒形、花鍵孔、硬化件</td></tr>
+<tr><td>滾齒 / 插齒</td><td>齒輪 ISO 7–9 級</td><td>1.6–3.2</td><td>小齒輪、齒條（插齒、銑齒）</td></tr>
+<tr><td>雷射 / 水刀</td><td>±0.1–0.2 mm</td><td>3.2–12.5</td><td>鈑金支架、墊片下料</td></tr>
+</table>
+<p class="small">精度與粗糙度為一般加工廠可穩定達成的範圍（Kalpakjian &amp; Schmid 圖 40.4 與表 23.1 整理），設備與師傅不同差異很大。</p>
+</section>
+
+<section>
+<h2 id="gear-mfg">齒輪與齒條怎麼做</h2>
+<ul>
+<li><b>滾齒（hobbing）</b>：最常見的外齒輪加工法，效率高。一把滾刀對應一個模數與壓力角。</li>
+<li><b>插齒（gear shaping）</b>：刀具像一顆齒輪往復插削，可以做內齒輪、靠近軸肩的齒輪。</li>
+<li><b>齒條</b>：用齒條銑刀或插齒機加工；小量也可用線切割或 CNC 以成形刀逐齒銑削。</li>
+<li><b>傘齒輪</b>：需要專用的傘齒輪機（Gleason 等），學生隊多半購買現成品再加工內孔。</li>
+<li><b>線切割</b>：可以直接切出任意齒形（包括修形），適合小量與硬化後加工，但效率低。</li>
+<li><b>熱處理後</b>：齒面要高硬度時，先滾齒 → 滲碳淬火或高週波 → 磨齒（或接受熱處理變形，用較低精度等級）。</li>
+</ul>
+</section>
+
+<section>
+<h2 id="heat">熱處理與表面處理</h2>
+<table>
+<tr><th>處理</th><th>材料</th><th>效果</th><th>注意</th></tr>
+<tr><td>淬火回火（調質 QT）</td><td>SCM440、4140、S45C</td><td>提升強度與韌性</td><td>會變形、氧化皮</td></tr>
+<tr><td>高週波淬火</td><td>S45C、SCM440</td><td>只硬化表面（齒面、軸頸）</td><td>需要感應線圈治具</td></tr>
+<tr><td>滲碳淬火</td><td>SCM415、SNCM420</td><td>表面極硬、心部韌</td><td>齒輪常用，變形較大</td></tr>
+<tr><td>氮化 / 軟氮化</td><td>SCM440、SACM645</td><td>表面硬、變形極小</td><td>硬化層薄</td></tr>
+<tr><td>T6 固溶時效</td><td>6061、7075</td><td>鋁材的標準強化狀態</td><td>通常直接買 T6 料，不要焊接後就用</td></tr>
+<tr><td>陽極處理</td><td>鋁</td><td>耐蝕、耐磨、可染色</td><td>每面約增厚 5–25 µm（硬陽極更多），配合面要遮蔽或預留</td></tr>
+<tr><td>黑染 / 鍍鋅</td><td>鋼</td><td>防鏽</td><td>高強度鋼鍍鋅有氫脆風險</td></tr>
+</table>
+</section>
+
+<section>
+<h2 id="tools">工廠常見機具與量具一覽</h2>
+<table>
+<tr><th>類別</th><th>名稱</th><th>英文</th><th>用途</th></tr>
+<tr><td rowspan="4">機具</td><td>CNC 綜合加工機</td><td>machining center</td><td>3/4/5 軸銑削、鑽孔、攻牙</td></tr>
+<tr><td>CNC 車床 / 車銑複合</td><td>CNC lathe / mill-turn</td><td>軸類、圓形零件</td></tr>
+<tr><td>線切割機</td><td>wire EDM</td><td>精密輪廓、硬化件</td></tr>
+<tr><td>平面 / 外圓研磨機</td><td>surface / cylindrical grinder</td><td>高精度平面與軸頸</td></tr>
+<tr><td rowspan="6">刀具</td><td>立銑刀、圓鼻刀、球刀</td><td>end mill / bull nose / ball</td><td>銑削輪廓、口袋、曲面</td></tr>
+<tr><td>鑽頭、中心鑽</td><td>drill / center drill</td><td>鑽孔、定心</td></tr>
+<tr><td>鉸刀</td><td>reamer</td><td>精密孔 H7</td></tr>
+<tr><td>螺絲攻、螺紋銑刀</td><td>tap / thread mill</td><td>內螺紋</td></tr>
+<tr><td>車刀片</td><td>turning insert</td><td>外徑、內徑、端面、切槽、螺紋</td></tr>
+<tr><td>滾刀、插齒刀</td><td>hob / shaper cutter</td><td>齒輪</td></tr>
+<tr><td rowspan="4">手工具</td><td>扭力扳手</td><td>torque wrench</td><td>依規定扭矩鎖緊</td></tr>
+<tr><td>保險絲鉗</td><td>safety wire pliers</td><td>綁保險絲</td></tr>
+<tr><td>壓床、軸承安裝工具</td><td>arbor press / bearing fitting tool</td><td>壓入軸承與襯套</td></tr>
+<tr><td>螺紋修復工具 / Helicoil</td><td>thread insert kit</td><td>修復或強化鋁件螺紋</td></tr>
+</table>
+<p>量具（卡尺、分厘卡、量表、塞規、三次元）在第 14 章介紹。</p>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>每個零件已決定主要加工方式（車、銑、線切割…），並符合該方式的精度能力</li>
+<li>熱處理件：精密面安排在熱處理之後加工或研磨</li>
+<li>表面處理會增厚：配合面已遮蔽或預留尺寸</li>
+<li>齒輪：確認加工廠有對應模數與壓力角的滾刀，或採購現成品</li>
+<li>加工順序：基準面先做，精密特徵最後一次裝夾完成</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>H7 軸承座孔陽極處理後變小，軸承壓不進去。</li>
+<li>非標準模數（例如 m = 1.75）找不到滾刀，只能線切割，費用暴增。</li>
+<li>調質後才發現零件翹曲，精密面已經加工完。</li>
+<li>高強度螺栓或彈簧拿去電鍍鋅，造成氫脆斷裂。</li>
+<li>設計 Ra 0.4 但加工廠只有銑床，沒有研磨設備。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=8EsAxOnzEms" target="_blank" rel="noopener">車床加工入門</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=oJPGioHgNjU" target="_blank" rel="noopener">銑床加工入門</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=vGPuDHCybx4" target="_blank" rel="noopener">滾齒加工（hobbing）</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=Tmbf3T3artE" target="_blank" rel="noopener">齒輪製造方法</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Hobbing" target="_blank" rel="noopener">Wikipedia：Hobbing</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Gear_shaping" target="_blank" rel="noopener">Wikipedia：Gear shaping</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Electrical_discharge_machining" target="_blank" rel="noopener">Wikipedia：Electrical discharge machining</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Anodizing" target="_blank" rel="noopener">Wikipedia：Anodizing</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Nitriding" target="_blank" rel="noopener">Wikipedia：Nitriding</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/gear.js"></script>
+<script src="../assets/js/widgets/gearprofile.js"></script>
+<script src="../assets/js/widgets/ch12.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

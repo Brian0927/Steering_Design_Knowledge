@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. 可加工性設計 DFM｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="11">
+<main><article class="content">
+<p class="chapter-meta">第 11 章</p>
+<h1>可加工性設計 DFM<span class="en">Design for Manufacturing</span></h1>
+<section class="concept">
+<h2 id="why">設計決定了 70% 的成本</h2>
+<p>零件一旦畫好，加工方式和成本幾乎就決定了。DFM（Design for Manufacturing）就是在畫圖時就想好：<b>這個特徵要用什麼刀、要裝夾幾次、要怎麼量</b>。學生車隊的零件多半是 CNC 銑削與車削，下面的原則都以這兩種為主。</p>
+</section>
+
+<section class="concept">
+<h2 id="expensive">哪些特徵會讓加工變貴</h2>
+<table>
+<tr><th>特徵</th><th>為什麼貴</th><th>改善方式</th></tr>
+<tr><td>很小的內角半徑</td><td>需要細刀，切削量小、走很多刀，刀容易斷</td><td>內角 R ≥ 口袋深度的 1/3，盡量統一同一個 R</td></tr>
+<tr><td>深口袋（深度 > 4 倍刀徑）</td><td>刀要加長，剛性差、要降速，容易顫震</td><td>降低深度、從兩側加工、加大開口</td></tr>
+<tr><td>薄壁（鋁 &lt; 1 mm、鋼 &lt; 0.5 mm）</td><td>加工時會振動、變形，尺寸做不準</td><td>壁厚 ≥ 1.5–2 mm，或加肋</td></tr>
+<tr><td>深小孔（深 &gt; 10 倍孔徑）</td><td>排屑困難、鑽頭偏擺</td><td>盡量 ≤ 4–6 D；必要時兩側鑽</td></tr>
+<tr><td>非標準孔徑、特殊螺紋</td><td>需要特殊刀具或用銑刀慢慢銑</td><td>用標準鑽頭與 ISO 粗牙螺紋</td></tr>
+<tr><td>倒勾（undercut）、T 型槽</td><td>需要特殊刀具或線切割</td><td>改設計或拆成兩件</td></tr>
+<tr><td>多個面都有特徵</td><td>每翻面一次就要重新裝夾、找基準，誤差也會累積</td><td>特徵集中在 1–2 個方向；精密配合面同一次裝夾完成</td></tr>
+<tr><td>到處都是緊公差</td><td>每一個都要慢速精加工、量測</td><td>只在功能面標緊公差（第 7–8 章）</td></tr>
+<tr><td>外側邊緣全部 3D 圓角</td><td>需要圓角刀或球刀多走一圈</td><td>外邊用導角或圖面註記去毛邊</td></tr>
+<tr><td>文字雕刻、裝飾曲面</td><td>小刀、長時間</td><td>不需要就不要</td></tr>
+</table>
+</section>
+
+<section>
+<h2 id="radius">內角半徑與刀具</h2>
+<div data-widget="toolRadius"></div>
+<div class="box formula">
+<div class="box-title">為什麼長徑比這麼重要：刀具撓曲</div>
+$$ \delta = \frac{F L^3}{3 E I},\qquad I = \frac{\pi D^4}{64}\ \Rightarrow\ \delta = \frac{64\,F L^3}{3\pi E D^4} $$
+<div class="where">\(\delta\)：刀尖偏移 [mm]；\(F\)：切削側向力 [N]；\(L\)：刀具伸出長度 [mm]；\(D\)：刀徑 [mm]；\(E\)：刀具彈性模數（碳化鎢約 600 GPa）[MPa]。L 加倍，撓曲變 8 倍；D 減半，撓曲變 16 倍。所以小內角＋深口袋是最貴的組合。</div>
+<div class="src">來源：懸臂樑端點受力撓曲公式（Gere &amp; Goodno, <i>Mechanics of Materials</i>, 附錄 G）；把刀具簡化為實心圓柱。</div>
+</div>
+<p><b>口袋底部的角</b>（地板與側壁交接）反而可以是尖角：平刀（flat end mill）直接做得出來。若要圓角，請配合標準的圓鼻刀（bull nose）半徑，例如 R0.5、R1。</p>
+</section>
+
+<section>
+<h2 id="chamfer">圓角與導角的使用時機</h2>
+<div data-widget="chamferUse"></div>
+<table>
+<tr><th>情境</th><th>用圓角還是導角</th><th>常用尺寸</th></tr>
+<tr><td>軸肩、截面變化（受力）</td><td>圓角（降低應力集中）</td><td>r/d ≥ 0.05–0.1；且 &lt; 軸承 r_s,min</td></tr>
+<tr><td>軸承擋肩想要大圓角又要貼平</td><td>讓切槽（undercut，DIN 509）或間隔環</td><td>依 DIN 509 型式 E/F</td></tr>
+<tr><td>壓入或過渡配合的軸端、孔口</td><td>導角（導入、對心）</td><td>15°–30°，長 0.5–2 mm</td></tr>
+<tr><td>螺紋孔口</td><td>90° 或 120° 沉頭導角</td><td>略大於螺紋大徑</td></tr>
+<tr><td>一般外邊緣</td><td>去毛邊（圖面註記）</td><td>C0.2–C0.5</td></tr>
+<tr><td>口袋垂直內角</td><td>圓角（刀具天生留下）</td><td>R ≥ H/3，略大於刀半徑</td></tr>
+<tr><td>焊接件、鈑金折彎</td><td>折彎內 R ≥ 板厚</td><td>依材料與板厚查表</td></tr>
+</table>
+</section>
+
+<section>
+<h2 id="setup">裝夾與基準</h2>
+<ul>
+<li><b>先想裝夾</b>：零件要怎麼被虎鉗夾住？有沒有平行的兩面可以夾？薄件可以留「工藝夾持邊」最後再切掉。</li>
+<li><b>精密面一次完成</b>：兩個軸承座、軸承座與擋肩、齒輪安裝面與孔，盡量在同一次裝夾中加工，幾何公差自然好。</li>
+<li><b>車削優先</b>：軸對稱零件用車床加工又快又準，車銑複合可以在車完後再銑平面或鍵槽。</li>
+<li><b>標準化</b>：全車統一螺絲尺寸（例如 M5、M6、M8）、統一內角半徑、統一孔徑，刀具與庫存都簡單。</li>
+<li><b>和加工廠溝通</b>：畫完先問廠商，一句「這個 R 改成 3 可以省多少？」常常省下一半費用。</li>
+</ul>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>內角 R ≥ 口袋深度 1/3，全件盡量使用同一個 R</li>
+<li>口袋深度 ≤ 4 倍刀徑，壁厚 ≥ 1.5 mm（鋁）</li>
+<li>孔徑採標準鑽頭尺寸，螺紋採 ISO 粗牙，盲孔深度含 118° 鑽尖</li>
+<li>特徵方向數最少，精密配合面可在同一次裝夾完成</li>
+<li>軸肩圓角小於軸承倒角，或改用讓切槽</li>
+<li>配合件有導角；一般邊緣用圖面註記去毛邊</li>
+<li>圖面只在功能面標緊公差</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>CAD 畫尖內角，加工廠只能自行決定 R，結果和配合件干涉。</li>
+<li>為了減重挖很多深口袋，省下 20 g 卻多了 3 小時加工。</li>
+<li>每個外邊緣都畫 R1 圓角，報價多一倍。</li>
+<li>把軸肩圓角畫得比軸承倒角大，軸承裝不到底。</li>
+<li>零件六個面都有特徵，需要六次裝夾，最後位置度對不上。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=tG2kLgz5SBc" target="_blank" rel="noopener">Design for CNC machining 設計技巧</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=Q-HS2zHK0Oo" target="_blank" rel="noopener">DFM：讓零件更好加工</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/" target="_blank" rel="noopener">Hubs：How to design parts for CNC machining</a><span class="tag">英文</span></li>
+<li><a href="https://www.hubs.com/knowledge-base/reducing-cnc-machining-costs-13-design-tips/" target="_blank" rel="noopener">Hubs：Reducing CNC machining costs – 13 design tips</a><span class="tag">英文</span></li>
+<li><a href="https://www.xometry.com/resources/machining/10-tips-improve-cad-cnc-design/" target="_blank" rel="noopener">Xometry：10 tips to improve CAD for CNC</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Design_for_manufacturability" target="_blank" rel="noopener">Wikipedia：Design for manufacturability</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/shaft.js"></script>
+<script src="../assets/js/widgets/ch11.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
