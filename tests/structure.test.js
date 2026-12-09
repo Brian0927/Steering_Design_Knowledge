@@ -74,3 +74,16 @@ test('widget count meets minimum (key chapters >=3, others >=1)', () => {
     assert.ok(n >= min, `${c.file} has ${n} widgets, needs ${min}`);
   }
 });
+
+test('search index is generated, up to date and included before site.js on every page', () => {
+  const { buildIndex } = require(path.join(__dirname, '../tools/build-index.cjs'));
+  const file = path.join(__dirname, '../assets/js/search-index.js');
+  assert.ok(fs.existsSync(file), 'assets/js/search-index.js missing — run node tools/build-index.cjs');
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), buildIndex(), 'search-index.js is stale — rerun node tools/build-index.cjs');
+  const pages = ['index.html', ...fs.readdirSync(path.join(__dirname, '../chapters')).map(f => 'chapters/' + f)];
+  for (const p of pages) {
+    const html = fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+    const i = html.indexOf('search-index.js'), j = html.indexOf('site.js"');
+    assert.ok(i > 0 && i < j, p + ' must include search-index.js before site.js');
+  }
+});

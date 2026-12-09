@@ -45,6 +45,7 @@
 <script>
 (function(){var box=document.getElementById('cards');SDK_CHAPTERS.filter(function(c){return c.n>0}).forEach(function(c){var a=document.createElement('a');a.className='card'+(c.status==='todo'?' todo':'');a.href=c.file;a.innerHTML='<span class="num">'+String(c.n).padStart(2,'0')+'</span><span class="t">'+c.title+'</span><small>'+c.en+(c.status==='todo'?'（撰寫中）':'')+'</small>';box.appendChild(a);});})();
 </script>
+<script src="assets/js/search-index.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
