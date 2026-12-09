@@ -65,7 +65,13 @@
     const maxC = h.upper - s.lower, minC = h.lower - s.upper;
     return { maxClearance: maxC, minClearance: minC, type: minC >= 0 ? 'clearance' : maxC <= 0 ? 'interference' : 'transition' };
   }
-  const M = { itTolerance, deviation, fit, RANGES: R };
+  /** 溫度變化 ΔT 時，外件（座孔）相對內件（環）多膨脹的直徑量 [mm] */
+  function thermalFitChange(D, alphaOuter, alphaInner, dT) { return D * (alphaOuter - alphaInner) * dT; }
+  /** 製程能力 Cp、Cpk */
+  function capability({ mu, sigma, lsl, usl }) { return { cp: (usl - lsl) / (6 * sigma), cpk: Math.min(usl - mu, mu - lsl) / (3 * sigma) }; }
+  /** 最大實體條件的額外公差：孔越大（軸越小）離 MMC 越遠，可用位置公差越大 */
+  function mmcBonus({ tol, mmcSize, actual, isHole }) { return tol + Math.max(0, isHole ? actual - mmcSize : mmcSize - actual); }
+  const M = { thermalFitChange, capability, mmcBonus, itTolerance, deviation, fit, RANGES: R };
   (root.SDK = root.SDK || {}).fits = M;
   if (typeof module !== 'undefined') module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

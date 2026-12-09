@@ -17,6 +17,7 @@
 <section class="concept">
 <h2 id="why">設計完成 ≠ 零件合格</h2>
 <p>零件回來之後要<b>量測</b>（尺寸、幾何公差對不對）、組裝後要<b>驗證</b>（自由間隙、剛性、作動範圍），最後要通過<b>技術檢查（Technical Inspection）</b>。這一章整理量具、量測方法與轉向系統的驗證項目。</p>
+<div data-widget="capabilityChart"></div>
 </section>
 
 <section class="concept">
@@ -35,6 +36,7 @@
 <tr><td>扭力扳手</td><td>torque wrench</td><td>±3–4%</td><td>螺栓鎖緊、轉向扭矩</td><td>用完歸到最低刻度存放</td></tr>
 </table>
 <p>原則：<b>量具解析度要比公差小 10 倍</b>。H7 Ø20 公差 21 µm，就需要 0.002 mm 級的量具（內徑量表或塞規），卡尺量不出來。</p>
+<div data-widget="caliperRead"></div>
 </section>
 
 <section>
@@ -64,6 +66,7 @@ $$ \theta_{gear} = \frac{j}{d/2}\cdot\frac{180}{\pi},\qquad \theta_{rack} = \fra
 <li>同時用量表觀察齒條殼固定點、轉向柱支架是否有可見位移。</li>
 <li>變形大的位置通常是：薄壁支架、單側支撐的長轉向柱、齒條殼的固定螺栓。</li>
 </ul>
+<div data-widget="steerStiffness"></div>
 </section>
 
 <section class="fsrule">
@@ -80,6 +83,7 @@ $$ \theta_{gear} = \frac{j}{d/2}\cdot\frac{180}{\pi},\qquad \theta_{rack} = \fra
 <tr><td>T 2.8.10</td><td>方向盤到齒條之間的接合須為機械式且可目視檢查</td></tr>
 <tr><td>T 10</td><td>所有轉向螺栓符合關鍵螺栓規定、正鎖緊、至少露出 2 牙（第 9 章）</td></tr>
 </table>
+<div data-widget="techChecklist"></div>
 </section>
 
 <section>
@@ -90,6 +94,7 @@ $$ \theta_{gear} = \frac{j}{d/2}\cdot\frac{180}{\pi},\qquad \theta_{rack} = \fra
 <li><b>量測紀錄</b>：配合尺寸、背隙、自由間隙實測值，與設計值對照，作為下一代設計的依據。</li>
 <li><b>定期檢查</b>：測試日之後重新量自由間隙與檢查標記線，磨耗會讓間隙增加。</li>
 </ul>
+<div data-widget="assemblySeq"></div>
 </section>
 
 <section class="checklist box">
@@ -130,6 +135,8 @@ $$ \theta_{gear} = \frac{j}{d/2}\cdot\frac{180}{\pi},\qquad \theta_{rack} = \fra
 <script src="../assets/js/widgets/_registry.js"></script>
 <script src="../assets/js/lib/steer.js"></script>
 <script src="../assets/js/widgets/ch14.js"></script>
+<script src="../assets/js/lib/fits.js"></script>
+<script src="../assets/js/widgets/x13_15.js"></script>
 <script src="../assets/js/search-index.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>

@@ -144,3 +144,25 @@ test('bearing.l10Revs rejects non-positive C or P instead of returning NaN/Infin
   assert.throws(() => bearing.l10Revs(10, 0), RangeError);
   assert.throws(() => bearing.l10Revs(0, 1), RangeError);
 });
+
+// ---- extra widgets ----
+test('bolt.bearingPressure: M8 SHCS dw=12.3, hole 9, 16 kN → ≈290 MPa; washer Ø16 → ≈117 MPa', () => {
+  near(bolt.bearingPressure(16000, 12.3, 9), 16000 / (Math.PI / 4 * (12.3 ** 2 - 81)), 1e-9);
+  near(bolt.bearingPressure(16000, 16, 9), 116.4, 0.2);
+});
+test('fits.thermalFitChange: Ø35 Al housing vs steel ring, ΔT=60 K → bore grows 35·(23−12)e-6·60 = 0.0231 mm more', () => {
+  near(fits.thermalFitChange(35, 23e-6, 12e-6, 60), 0.0231, 1e-4);
+});
+test('fits.capability: μ centred, σ=T/12 → Cp=Cpk=2; shifted by σ → Cpk=5/3', () => {
+  const c = fits.capability({ mu: 0, sigma: 1, lsl: -6, usl: 6 });
+  near(c.cp, 2, 1e-12); near(c.cpk, 2, 1e-12);
+  near(fits.capability({ mu: 1, sigma: 1, lsl: -6, usl: 6 }).cpk, 5 / 3, 1e-12);
+});
+test('steer.seriesStiffness: 1/k = Σ1/ki; two 100 N·m/° springs → 50', () => {
+  near(steer.seriesStiffness([100, 100]), 50, 1e-12);
+  near(steer.seriesStiffness([200, 100, 50]), 1 / (1 / 200 + 1 / 100 + 1 / 50), 1e-12);
+});
+test('fits.mmcBonus: hole Ø8.0–8.2 at Ø8.15, position Ø0.1 Ⓜ → Ø0.25 allowed', () => {
+  near(fits.mmcBonus({ tol: 0.1, mmcSize: 8.0, actual: 8.15, isHole: true }), 0.25, 1e-12);
+  near(fits.mmcBonus({ tol: 0.1, mmcSize: 8.0, actual: 7.95, isHole: true }), 0.1, 1e-12);
+});

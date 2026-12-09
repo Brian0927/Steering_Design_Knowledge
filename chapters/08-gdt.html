@@ -20,6 +20,7 @@
 <details class="prereq"><summary>先備：基準是什麼？</summary>
 <p><b>基準（datum）</b>是量測時的「參考起點」，圖面上用一個塗黑三角形加方框字母（A、B、C）標在某個面或軸線上。例如「對基準 A 垂直 0.02」意思是：把零件靠在 A 面上量，這個面要落在兩片距離 0.02 mm、且垂直於 A 的平行面之間。</p>
 </details>
+<div data-widget="sizeVsForm"></div>
 </section>
 
 <section class="concept">
@@ -56,6 +57,7 @@
 <div class="box-title">最大實體條件 MMC（Ⓜ）的直覺</div>
 <p>孔在<b>最小</b>、軸在<b>最大</b>時是「最難裝」的狀態。只有在這個狀態下位置度才需要最嚴；孔做大一點時，位置偏一點也還裝得進去，所以標準允許把多出來的尺寸差加到位置公差上（bonus tolerance）。螺栓孔圖常用 Ⓜ 降低成本；但<b>軸承座這類功能面不要用 Ⓜ</b>，因為它需要的是真正的對準，不是「裝得進去」。</p>
 </div>
+<div data-widget="fcfBuilder"></div>
 </section>
 
 <section>
@@ -89,6 +91,7 @@ $$ \text{TIR} \approx 2e + \Delta_{\text{round}} $$
 <li>圖面上真正需要標的通常只有：座孔尺寸公差、座孔圓柱度、擋肩對孔軸線的跳動或垂直度、兩孔同軸度。</li>
 <li>其他尺寸靠標題欄的一般公差 <b>ISO 2768-mK</b>。K 級的垂直度一般公差在較短邊長 ≤100 mm 時是 0.4 mm，遠比軸承需要的鬆，所以功能面一定要另外標註。</li>
 </ul>
+<div data-widget="coaxialMisalign"></div>
 </section>
 
 <section>
@@ -158,6 +161,8 @@ $$ R_a = \frac{1}{l}\int_0^l |z(x)|\,dx \qquad R_{z,\text{th}} \approx \frac{f^2
 <script src="../assets/js/chapters.js"></script>
 <script src="../assets/js/widgets/_registry.js"></script>
 <script src="../assets/js/widgets/ch08.js"></script>
+<script src="../assets/js/lib/fits.js"></script>
+<script src="../assets/js/widgets/x06_09.js"></script>
 <script src="../assets/js/search-index.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
