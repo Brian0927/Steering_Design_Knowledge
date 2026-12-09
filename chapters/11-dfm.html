@@ -17,6 +17,7 @@
 <section class="concept">
 <h2 id="why">設計決定了 70% 的成本</h2>
 <p>零件一旦畫好，加工方式和成本幾乎就決定了。DFM（Design for Manufacturing）就是在畫圖時就想好：<b>這個特徵要用什麼刀、要裝夾幾次、要怎麼量</b>。學生車隊的零件多半是 CNC 銑削與車削，下面的原則都以這兩種為主。</p>
+<div data-widget="costCommit"></div>
 </section>
 
 <section class="concept">
@@ -34,6 +35,7 @@
 <tr><td>外側邊緣全部 3D 圓角</td><td>需要圓角刀或球刀多走一圈</td><td>外邊用導角或圖面註記去毛邊</td></tr>
 <tr><td>文字雕刻、裝飾曲面</td><td>小刀、長時間</td><td>不需要就不要</td></tr>
 </table>
+<div data-widget="featureCost"></div>
 </section>
 
 <section>
@@ -72,6 +74,7 @@ $$ \delta = \frac{F L^3}{3 E I},\qquad I = \frac{\pi D^4}{64}\ \Rightarrow\ \del
 <li><b>標準化</b>：全車統一螺絲尺寸（例如 M5、M6、M8）、統一內角半徑、統一孔徑，刀具與庫存都簡單。</li>
 <li><b>和加工廠溝通</b>：畫完先問廠商，一句「這個 R 改成 3 可以省多少？」常常省下一半費用。</li>
 </ul>
+<div data-widget="setupCount"></div>
 </section>
 
 <section class="checklist box">
@@ -114,6 +117,7 @@ $$ \delta = \frac{F L^3}{3 E I},\qquad I = \frac{\pi D^4}{64}\ \Rightarrow\ \del
 <script src="../assets/js/widgets/_registry.js"></script>
 <script src="../assets/js/lib/shaft.js"></script>
 <script src="../assets/js/widgets/ch11.js"></script>
+<script src="../assets/js/widgets/x10_12.js"></script>
 <script src="../assets/js/search-index.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
