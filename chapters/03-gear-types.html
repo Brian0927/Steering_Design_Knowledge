@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03. 齒輪種類與嚙合｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="3">
+<main><article class="content">
+<p class="chapter-meta">第 3 章</p>
+<h1>齒輪種類與嚙合<span class="en">Gear Types & Meshing</span></h1>
+<p class="lead">知道齒輪的名詞之後，下一步是選型：轉向鏈的上座（轉向柱、換向）與下座（齒條）各適合什麼齒輪？各自要怎麼支撐、怎麼調背隙、可以怎麼改進？</p>
+
+<section class="concept">
+<h2 id="types">齒輪種類與軸的關係</h2>
+<div data-widget="gearTypes"></div>
+<table>
+<tr><th>種類</th><th>軸配置</th><th>優點</th><th>缺點</th><th>轉向上的典型用途</th></tr>
+<tr><td>正齒輪 spur</td><td>平行</td><td>簡單、便宜、無軸向力</td><td>接觸比較低、噪音</td><td>直齒小齒輪（最常見）</td></tr>
+<tr><td>螺旋齒輪 helical</td><td>平行</td><td>接觸比高、平順、強度高</td><td>軸向推力、需配斜齒齒條</td><td>斜齒小齒輪＋斜齒齒條，讓小齒輪軸可傾斜</td></tr>
+<tr><td>直傘齒輪 straight bevel</td><td>相交（常 90°）</td><td>可改變軸向</td><td>對安裝距離敏感、推力</td><td>轉向柱換向（上座）</td></tr>
+<tr><td>螺旋傘齒輪 spiral bevel</td><td>相交</td><td>平順、強度高</td><td>推力大且隨轉向反向、加工難</td><td>高階換向方案</td></tr>
+<tr><td>交錯螺旋齒輪 crossed helical</td><td>交錯不相交</td><td>可錯開軸線</td><td>點接觸、承載低、磨耗</td><td>少用</td></tr>
+<tr><td>蝸桿蝸輪 worm</td><td>交錯 90°</td><td>大減速比、可自鎖</td><td>效率低、回正差</td><td>不建議用於賽車</td></tr>
+<tr><td>齒條與小齒輪 rack &amp; pinion</td><td>旋轉 → 直線</td><td>直接、零件少、可預壓</td><td>行程受齒條長度限制</td><td>FS 下座標準方案</td></tr>
+</table>
+<div class="box formula">
+<div class="box-title">螺旋齒輪的軸向推力與當量齒數</div>
+$$ F_a = F_t\tan\beta \qquad m_n = m_t\cos\beta \qquad z_v = \frac{z}{\cos^3\beta} $$
+<div class="where">\(F_t\)：切向力；\(\beta\)：螺旋角；\(m_n, m_t\)：法向、端面模數；\(z_v\)：強度計算用的當量齒數。條件：平行軸螺旋齒輪。</div>
+<div class="src">來源：Shigley 11e §13-10、§14-7。</div>
+</div>
+<div class="box formula">
+<div class="box-title">傘齒輪節圓錐角（軸交角 90°）</div>
+$$ \tan\gamma_1 = \frac{z_1}{z_2}, \qquad \gamma_1 + \gamma_2 = 90^\circ $$
+<div class="where">\(\gamma\)：節圓錐角。1:1 換向時兩顆都是 45°（稱 miter gear）。條件：軸交角 90°。</div>
+</div>
+</section>
+
+<section class="concept">
+<h2 id="upper">上座：轉向柱與換向</h2>
+<p>駕駛艙空間有限，方向盤位置由人因決定，小齒輪位置由前懸吊與齒條決定，兩者通常<b>不共線</b>。上座要解決「怎麼把扭矩轉個彎」：</p>
+<table>
+<tr><th>方案</th><th>做法</th><th>間隙/手感</th><th>設計重點</th></tr>
+<tr><td>單一萬向節</td><td>一個十字軸萬向節</td><td>有角度時輸出速度波動（見下圖）</td><td>夾角盡量 &lt; 15–20°；十字軸滾針間隙要小</td></tr>
+<tr><td>雙萬向節</td><td>兩個萬向節＋中間軸</td><td>相位正確且兩夾角相等可抵銷波動</td><td>中間軸兩叉頭同相；中間軸可做伸縮花鍵方便組裝</td></tr>
+<tr><td>傘齒輪換向箱</td><td>一對傘齒輪＋軸承座</td><td>剛性高，背隙靠墊片調整</td><td>安裝距離公差、雙向推力軸承、殼體剛性、潤滑</td></tr>
+<tr><td>撓性聯軸器</td><td>膜片或彈性元件</td><td>零背隙但有扭轉柔性</td><td>扭轉剛性要算進「過度變形」（T 2.8.4）</td></tr>
+</table>
+<div data-widget="ujPhase"></div>
+<p>傘齒輪換向箱的關鍵是<span class="term">安裝距離 <span class="en">mounting distance</span></span>：從齒輪背面基準到另一齒輪軸線的距離。差 0.05 mm 就可能讓背隙明顯改變或讓接觸面偏到齒尖/齒根。實務做法是在軸承座與殼體之間放<b>調整墊片（shim）</b>，組裝時用色料（藍丹）檢查接觸面再調整。</p>
+</section>
+
+<section class="concept">
+<h2 id="lower">下座：齒條與小齒輪</h2>
+<p>齒條殼（rack housing）固定在車架或單體殼上（T 2.8.9 要求機械固定），內部有：小齒輪與其軸承、齒條、齒條襯套（bushing）、壓塊與彈簧、限位、兩端的拉桿連接。</p>
+<div data-widget="rackYoke"></div>
+<h3 id="rack-design">齒條的設計要點</h3>
+<ul>
+<li><b>截面</b>：圓棒銑齒（Gleason 式 Y 形或 V 形背面讓壓塊貼合）、或方條。圓棒可以用軸襯支撐並自由旋轉定位。</li>
+<li><b>行程</b>：最大輪角所需行程 ＋ 兩側限位 ＋ 齒條齒必須在全行程都與小齒輪嚙合（齒長要夠）。</li>
+<li><b>限位</b>：FS 規定限位做在齒條上（T 2.8.3），常用限位環、軸肩或拉桿端的套筒撞到殼體。</li>
+<li><b>材料</b>：鋼（S45C/4140 調質或高週波硬化）強度高；鋁合金齒條輕但要注意磨耗與齒面接觸應力（第 4 章）。</li>
+<li><b>空心齒條</b>：可減重，但要檢查壓塊推力下的彎曲與齒根下方的壁厚。</li>
+</ul>
+<h3 id="variable">可變齒比齒條（variable ratio rack）</h3>
+<p>齒條中段與兩端的齒形不同，使 C-factor 隨行程改變：中間慢（直線穩定）、兩端快（大角度少轉幾圈）。需要專用刀具與齒形設計，學生車隊多半使用定比齒條。</p>
+</section>
+
+<section>
+<h2 id="improve">改進方向總整理</h2>
+<table>
+<tr><th>目標</th><th>上座做法</th><th>下座做法</th></tr>
+<tr><td>降低自由間隙</td><td>雙萬向節選低間隙型；傘齒輪用墊片調安裝距離；花鍵改錐面或鎖緊式快拆</td><td>壓塊預壓；偏心套調中心距；提高齒輪精度等級</td></tr>
+<tr><td>提高剛性</td><td>加大轉向柱外徑、縮短懸臂；軸承跨距拉開</td><td>齒條殼加肋；小齒輪兩端都支撐（跨式而非懸臂）</td></tr>
+<tr><td>減重</td><td>鋁或碳纖轉向柱（注意接頭）；空心軸</td><td>鋁殼體；空心齒條；去除非受力材料</td></tr>
+<tr><td>降低摩擦</td><td>滾動軸承取代滑動襯套</td><td>低摩擦壓塊材料；適當潤滑；避免過度預壓</td></tr>
+<tr><td>好組裝好維修</td><td>可拆的中間軸（伸縮花鍵）</td><td>殼體分件；墊片可調；限位可更換</td></tr>
+</table>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>已決定上座換向方式，並估算其角度誤差或背隙</li>
+<li>萬向節夾角與相位已在 CAD 確認，所有輪角下都不干涉</li>
+<li>傘齒輪：安裝距離有調整手段（墊片），軸承能承受雙向推力</li>
+<li>小齒輪是跨式支撐，或懸臂長度已驗算</li>
+<li>齒條：全行程嚙合、限位在齒條上、壓塊可調</li>
+<li>斜齒或傘齒的軸向推力已傳到有軸承承受的位置</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>雙萬向節中間軸的兩叉頭相位錯 90°，誤差不但沒抵銷還加倍。</li>
+<li>傘齒輪兩顆都固定死、沒有調整墊片，組裝後不是卡死就是背隙過大。</li>
+<li>螺旋傘齒輪只配深溝滾珠軸承，推力反向時軸向竄動。</li>
+<li>壓塊彈簧預壓過大，方向盤沉重、回正差，駕駛抱怨「黏」。</li>
+<li>齒條在最大行程時只剩一兩齒嚙合。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=F_srCY_1dAk" target="_blank" rel="noopener">Types of gear – Spur, helical, bevel, worm</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=edZnqd638-w" target="_blank" rel="noopener">Different Types of Gears and their Uses explained</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=VgIkpPON5fk" target="_blank" rel="noopener">Rack and Pinion Steering Gearbox Mechanism（動畫）</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=YgNZfIR-8Ng" target="_blank" rel="noopener">The Nature of U-Joints（萬向節速度波動）</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=6NcW02FxIEs" target="_blank" rel="noopener">Eliminating backlash in gear drives</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Spiral_bevel_gear" target="_blank" rel="noopener">Wikipedia：Spiral bevel gear</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Universal_joint" target="_blank" rel="noopener">Wikipedia：Universal joint</a><span class="tag">英文</span></li>
+<li><a href="https://www.firgelliauto.com/blogs/mechanisms/steering-gear" target="_blank" rel="noopener">Steering Gear Mechanism Explained（含轉向比公式）</a><span class="tag">英文</span></li>
+<li><a href="https://khkgears.us/media/izojpong/gear_guide1.pdf" target="_blank" rel="noopener">KHK Gear Guide（PDF，各類齒輪特性）</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/gear.js"></script>
+<script src="../assets/js/lib/steer.js"></script>
+<script src="../assets/js/widgets/ch03.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
