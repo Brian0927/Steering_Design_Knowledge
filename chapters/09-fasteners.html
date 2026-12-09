@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09. 鎖固與螺紋｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="9">
+<main><article class="content">
+<p class="chapter-meta">第 9 章</p>
+<h1>鎖固與螺紋<span class="en">Fasteners & Threads</span></h1>
+<section class="concept">
+<h2 id="why">螺栓不是「鎖緊就好」</h2>
+<p>螺栓接合真正的工作原理是：<b>把螺栓當彈簧拉長，用它的回彈力把零件夾緊</b>。夾緊力（預緊力，preload）夠大，外力只會讓被夾件「少壓一點」，螺栓本身幾乎感覺不到負載變化；預緊力不夠，接合面一分離，螺栓就直接承受全部交變負載，很快疲勞斷裂或鬆脫。轉向系統的螺栓全部屬於 FS 定義的<b>關鍵螺栓（critical fasteners）</b>，規則對材料、型式與防鬆都有硬性規定。</p>
+</section>
+
+<section class="concept">
+<h2 id="thread">螺紋名詞與規格</h2>
+<table>
+<tr><th>名詞</th><th>英文</th><th>符號</th><th>說明</th></tr>
+<tr><td>大徑</td><td>major diameter</td><td>d</td><td>公稱直徑，M8 的 8</td></tr>
+<tr><td>節徑</td><td>pitch diameter</td><td>d₂</td><td>牙厚＝牙間寬的假想圓柱直徑，螺紋配合的基準</td></tr>
+<tr><td>小徑</td><td>minor diameter</td><td>d₃（外螺紋）</td><td>牙底直徑，決定螺栓最弱截面</td></tr>
+<tr><td>螺距</td><td>pitch</td><td>P</td><td>相鄰兩牙距離；M8 粗牙 1.25、細牙 1.0</td></tr>
+<tr><td>應力面積</td><td>tensile stress area</td><td>Aₛ</td><td>計算拉應力用的等效面積</td></tr>
+<tr><td>強度等級</td><td>property class</td><td>8.8、10.9、12.9</td><td>第一個數 ×100 = 抗拉強度 MPa；兩數相乘 ×10 = 降伏強度 MPa</td></tr>
+</table>
+<div class="box formula">
+<div class="box-title">ISO 公制螺紋基本尺寸與應力面積</div>
+$$ H = \tfrac{\sqrt3}{2}P,\quad d_2 = d - 0.6495P,\quad d_3 = d - 1.2269P,\quad A_s = \frac{\pi}{4}\left(d - 0.9382P\right)^2 $$
+<div class="where">\(d\)：公稱大徑 [mm]；\(P\)：螺距 [mm]；\(A_s\) [mm²]。例：M8×1.25 → \(d_2 = 7.188\)、\(d_3 = 6.466\)、\(A_s = 36.6\ \text{mm}^2\)。</div>
+<div class="src">來源：ISO 68-1（基本牙型）、ISO 724（基本尺寸）、ISO 898-1（應力面積）。</div>
+</div>
+<div data-widget="threadAnatomy"></div>
+<p><b>粗牙還是細牙？</b>細牙小徑較大、強度略高、可微調、比較不易鬆；但牙較淺，鋁件內螺紋容易滑牙、也較怕髒污。鋁件上的內螺紋建議用粗牙並加<b>螺紋襯套（Helicoil / 鋼牙套）</b>，或改用穿孔螺栓＋螺帽。</p>
+</section>
+
+<section>
+<h2 id="torque">扭矩與預緊力</h2>
+<div class="box formula">
+<div class="box-title">短式扭矩公式</div>
+$$ T = K\,F_i\,d $$
+<div class="where">\(T\)：鎖緊扭矩 [N·m]；\(K\)：扭矩係數（無因次，綜合螺紋與座面摩擦，乾燥鋼約 0.2）；\(F_i\)：預緊力 [kN]；\(d\)：公稱直徑 [mm]。注意單位：kN × mm = N·m。</div>
+<div class="src">來源：Shigley's Mechanical Engineering Design, 10th ed., §8-8 式 8-27。常用目標 \(F_i = 0.75\,F_p\)（可拆接合），\(F_p = A_s S_p\)；8.8 級 \(S_p\) = 580 MPa（d ≤ 16），10.9 級 830 MPa，12.9 級 970 MPa（ISO 898-1）。</div>
+</div>
+<div data-widget="boltTorque"></div>
+<p>重點：扭力扳手量的是<b>扭矩</b>，不是預緊力。約 90% 的扭矩被摩擦吃掉，所以摩擦條件（有沒有上油、鍍層、螺絲膠）一變，同樣扭矩的夾緊力就差很多。<b>扭矩表一定要配合當時的潤滑狀態查</b>，不要乾燥扭矩值拿來鎖上油的螺栓。</p>
+</section>
+
+<section>
+<h2 id="joint">接合圖：為什麼預緊力能保護螺栓</h2>
+<div class="box formula">
+<div class="box-title">外力分配</div>
+$$ C = \frac{k_b}{k_b + k_m},\qquad F_b = F_i + C\,P,\qquad F_m = F_i - (1-C)\,P,\qquad P_{sep} = \frac{F_i}{1-C} $$
+<div class="where">\(k_b\)：螺栓剛性 [N/mm]；\(k_m\)：被夾件剛性 [N/mm]；\(P\)：外加拉開力 [N]；\(F_b\)：螺栓力；\(F_m\)：被夾件壓力；\(P_{sep}\)：接合面分離的外力。一般鋼對鋼 \(C\) 約 0.2–0.3。</div>
+<div class="src">來源：Shigley §8-7 式 8-24、8-25；VDI 2230 Part 1 有更完整的計算流程。</div>
+</div>
+<div data-widget="jointDiagram"></div>
+<p>剪力接合（例如轉向柱支架的螺栓受側向力）也是同一個道理：設計上應由<b>夾緊力產生的摩擦力</b>承受剪力（\(F_{friction} = \mu F_i n\)），而不是讓螺桿直接被剪。需要精確定位或剪力很大時，改用<b>定位銷</b>或<b>鉸孔螺栓（reamed / shoulder bolt）</b>，見第 10 章。</p>
+</section>
+
+<section class="fsrule">
+<h2 id="fs">FS Rules 2027：關鍵螺栓規定（T 10）</h2>
+<table>
+<tr><th>條文</th><th>內容（摘要）</th><th>對轉向設計的意義</th></tr>
+<tr><td>T 10.1.1</td><td>轉向、煞車、懸吊、主結構、安全帶用的螺栓都是關鍵螺栓</td><td>轉向系統每一顆都算</td></tr>
+<tr><td>T 10.1.2</td><td>鋼製、至少 M4、8.8 級；強度等級必須可辨識</td><td>不能用鋁或鈦螺栓、不能用 M3；頭部要有 8.8 / 10.9 標記</td></tr>
+<tr><td>T 10.1.3</td><td>型式限六角螺栓（ISO 4017、ISO 4014）或內六角螺栓（ISO 4762、DIN 7984、ISO 7379），含細牙</td><td>不能用圓頭、沉頭（ISO 10642）螺絲當關鍵螺栓</td></tr>
+<tr><td>T 10.1.6</td><td>轉向與懸吊可用其他螺栓，但須證明與 T 10.1.2/10.1.3 等效</td><td>要用特殊螺栓請準備等效計算</td></tr>
+<tr><td>T 10.2.1–2</td><td>必須用正鎖緊（positive locking）：保險絲、開口銷、尼龍螺帽（≤80 °C）、全金屬自鎖螺帽（DIN 980 / ISO 7042）、鎖片、止動墊圈</td><td><b>螺絲膠與「鎖很緊」都不算</b></td></tr>
+<tr><td>T 10.2.3</td><td>C 型扣環（DIN 471 / 472）只能用在不受力的位置，例如固定軸承</td><td>不能用扣環承受轉向軸向力</td></tr>
+<tr><td>T 10.2.4</td><td>鎖緊螺帽外至少露出 2 個完整牙</td><td>螺栓長度要算進去（見上方互動圖）</td></tr>
+<tr><td>T 10.2.5</td><td>轉向與懸吊的球頭（rod end）須雙剪，或用外徑大於球頭座內徑的墊圈擋住</td><td>轉向拉桿端點的常見檢查項目</td></tr>
+<tr><td>T 10.2.6</td><td>可調式拉桿端（tie-rod end）須用背帽（jam nut）鎖住</td><td>調整完前束一定要鎖背帽</td></tr>
+</table>
+<p class="small">條文原文見 Formula Student Rules 2027 v1.0 第 46 頁。T 10.1.4 的邊距比 e/D ≥ 1.5 只強制主結構，但用在轉向支架也是好習慣。</p>
+</section>
+
+<section>
+<h2 id="locking">防鬆方式比較</h2>
+<table>
+<tr><th>方式</th><th>FS 認可</th><th>可重複使用</th><th>優點</th><th>注意</th></tr>
+<tr><td>尼龍自鎖螺帽 ISO 7040 / 10512</td><td>✓（≤80 °C）</td><td>有限（約 5 次後鎖緊力下降）</td><td>便宜、好買</td><td>不可用在排氣、煞車附近高溫處</td></tr>
+<tr><td>全金屬自鎖螺帽 DIN 980 / ISO 7042</td><td>✓</td><td>有限</td><td>耐溫</td><td>鎖入需較大扭矩，不要用衝擊扳手</td></tr>
+<tr><td>保險絲 safety wire</td><td>✓</td><td>每次換新</td><td>可目視檢查</td><td>需鑽孔螺栓、方向要拉「鎖緊方向」</td></tr>
+<tr><td>開口銷 cotter pin</td><td>✓</td><td>每次換新</td><td>可靠</td><td>需搭配槽形螺帽與鑽孔螺栓</td></tr>
+<tr><td>鎖片 / 止動墊圈</td><td>✓</td><td>通常換新</td><td>適合軸端螺帽</td><td>需要配合的槽或邊</td></tr>
+<tr><td>螺絲膠（Loctite 243 等）</td><td>✗</td><td>—</td><td>可當輔助</td><td>不能單獨作為 FS 防鬆</td></tr>
+<tr><td>彈簧墊圈</td><td>✗</td><td>—</td><td>—</td><td>研究顯示防鬆效果差，不建議</td></tr>
+</table>
+<p>內螺紋直接攻在零件上（沒有螺帽）時，要正鎖緊就只能用<b>保險絲</b>或在螺栓頭使用<b>鎖片</b>，設計時就要預留鑽孔或鎖片空間。</p>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>所有轉向螺栓為鋼製、≥ M4、≥ 8.8 級，型式為 ISO 4017/4014/4762/DIN 7984/ISO 7379</li>
+<li>每一顆都有 FS 認可的正鎖緊方式，且安裝空間足夠（扳手、保險絲鉗）</li>
+<li>螺栓長度：夾持長度 + 墊圈 + 螺帽 + 至少 2 牙</li>
+<li>剪力由夾緊摩擦或定位銷承受，而不是螺牙</li>
+<li>鋁件內螺紋的嚙合長度 ≥ 1.5–2 d，或使用螺紋襯套</li>
+<li>圖面或組裝表註明鎖緊扭矩與潤滑狀態</li>
+<li>球頭雙剪或有大墊圈擋住；可調拉桿端有背帽</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>用螺絲膠當唯一防鬆，技術檢查（scrutineering）直接被打回。</li>
+<li>螺栓長度剛好齊平螺帽，沒有 2 牙外露。</li>
+<li>螺牙落在剪力面上（螺栓螺紋段穿過受剪的接合面），強度和定位都變差。</li>
+<li>用乾燥扭矩值鎖上了油或螺絲膠的螺栓，預緊力過大造成降伏。</li>
+<li>鋁件攻 M5 細牙，拆裝幾次就滑牙。</li>
+<li>沉頭螺絲用在關鍵位置，不符 T 10.1.3。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=aD54subok-I" target="_blank" rel="noopener">Bolt preload 解說</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=0Sr-djaXFL8" target="_blank" rel="noopener">Nord-Lock：扭矩、預緊力與摩擦</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=y4Oii1x3F9w" target="_blank" rel="noopener">防鬆方法比較（螺絲膠、保險絲、背帽）</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.machinedesign.com/fastening-joining/article/21831853/demystifying-bolt-preload" target="_blank" rel="noopener">Machine Design：Demystifying bolt preload</a><span class="tag">英文</span></li>
+<li><a href="https://www.me.psu.edu/casestudy/MechanicalDesign/BoltStrength/casestudy.html" target="_blank" rel="noopener">Penn State：Bolt strength case study</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Safety_wire" target="_blank" rel="noopener">Wikipedia：Safety wire</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Threadlocker" target="_blank" rel="noopener">Wikipedia：Threadlocker</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/bolt.js"></script>
+<script src="../assets/js/widgets/ch09.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

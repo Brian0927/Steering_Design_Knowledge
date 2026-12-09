@@ -12,7 +12,15 @@
   }
   /** 外力由螺栓分擔的比例 C = kb/(kb+kc) */
   function jointLoadShare(kb, kc) { return kb / (kb + kc); }
-  const M = { torqueFromPreload, preloadFromTorque, stressArea, proofLoad, jointLoadShare };
+  /** ISO 68-1 / ISO 724 基本牙型：H = 0.866P，節徑 d2 = d − 0.6495P，外螺紋小徑 d3 = d − 1.2269P */
+  function threadDims(d, P) { return { H: Math.sqrt(3) / 2 * P, d2: d - 0.649519 * P, d3: d - 1.226869 * P, d1: d - 1.082532 * P }; }
+  /** 外力 P 下的螺栓力 Fb 與被夾件壓力 Fm（C = 螺栓剛性比）；P ≥ Fi/(1−C) 時接合面分離 */
+  function jointLoads(Fi, P, C) {
+    const Psep = Fi / (1 - C);
+    if (P >= Psep) return { Fb: P, Fm: 0, Psep, separated: true };
+    return { Fb: Fi + C * P, Fm: Fi - (1 - C) * P, Psep, separated: false };
+  }
+  const M = { threadDims, jointLoads, torqueFromPreload, preloadFromTorque, stressArea, proofLoad, jointLoadShare };
   (root.SDK = root.SDK || {}).bolt = M;
   if (typeof module !== 'undefined') module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

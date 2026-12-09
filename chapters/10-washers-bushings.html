@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10. 墊片、Bushing 與定位件｜轉向設計知識庫</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('sdk-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body data-root="../" data-chapter="10">
+<main><article class="content">
+<p class="chapter-meta">第 10 章</p>
+<h1>墊片、Bushing 與定位件<span class="en">Washers, Bushings & Locators</span></h1>
+<section class="concept">
+<h2 id="why">螺栓以外的小零件</h2>
+<p>墊圈、調整墊片、襯套、定位銷、扣環看起來不起眼，但轉向系統的<b>間隙、定位精度與耐久</b>常常是它們決定的。本章整理每一種的用途、怎麼選尺寸、怎麼和孔或軸配合。</p>
+<table>
+<tr><th>零件</th><th>英文</th><th>主要功能</th><th>轉向系統例子</th></tr>
+<tr><td>平墊圈</td><td>plain washer</td><td>分散螺栓頭壓力、保護表面</td><td>鋁支架上的每顆螺栓</td></tr>
+<tr><td>調整墊片</td><td>shim</td><td>調整軸向位置、預壓或背隙</td><td>齒輪箱軸承預壓、傘齒輪嚙合位置</td></tr>
+<tr><td>間隔環</td><td>spacer</td><td>維持兩零件距離</td><td>兩軸承之間、球頭兩側</td></tr>
+<tr><td>襯套 / 滑動軸承</td><td>bushing / plain bearing</td><td>低速擺動或滑動支撐</td><td>齒條導套、轉向柱支撐、搖臂樞軸</td></tr>
+<tr><td>定位銷</td><td>dowel pin</td><td>精確定位、承受剪力</td><td>齒輪箱上下蓋對位</td></tr>
+<tr><td>肩部螺栓</td><td>shoulder bolt (ISO 7379)</td><td>精密軸 + 螺紋鎖固</td><td>搖臂、連桿樞軸</td></tr>
+<tr><td>扣環</td><td>retaining ring (DIN 471/472)</td><td>軸向擋住軸承</td><td>只能用在不受力位置（FS T 10.2.3）</td></tr>
+</table>
+</section>
+
+<section>
+<h2 id="washer">墊圈：表面壓力</h2>
+<p>螺栓頭或螺帽的接觸面積很小，預緊力集中在這一圈上。鋁件表面壓力過大會被壓陷（embedding），時間一久預緊力就流失。墊圈把接觸面積放大，硬化墊圈還能避免墊圈本身被壓陷。</p>
+<div class="box formula">
+<div class="box-title">座面壓力</div>
+$$ p = \frac{F_{max}}{A_p},\qquad A_p = \frac{\pi}{4}\left(d_w^2 - d_h^2\right) \le \frac{F_{max}}{p_G} $$
+<div class="where">\(F_{max}\)：最大螺栓力 [N]；\(d_w\)：螺栓頭或墊圈的有效外徑 [mm]；\(d_h\)：孔徑 [mm]；\(p_G\)：被夾材料的極限表面壓力 [MPa]（查 VDI 2230 Part 1 附表，鋁合金遠低於鋼）。例：M8 8.8 預緊 16 kN，內六角頭 \(d_w ≈ 12.3\)、孔 9 → \(A_p ≈ 55\ \text{mm}^2\)、\(p ≈ 290\) MPa；加 ISO 7089 墊圈（外徑 16）→ \(A_p ≈ 137\ \text{mm}^2\)、\(p ≈ 117\) MPa。</div>
+<div class="src">來源：VDI 2230 Part 1 (2015) §5.5.4 表面壓力；墊圈尺寸 ISO 7089 / 7090（一般）、ISO 7093（大外徑）。</div>
+</div>
+<table>
+<tr><th>標準</th><th>類型</th><th>M8 外徑</th><th>用途</th></tr>
+<tr><td>ISO 7089 / 7090</td><td>一般平墊（7090 有倒角）</td><td>16 mm</td><td>大部分場合；選 200 HV 或 300 HV（8.8 以上建議 300 HV 硬化）</td></tr>
+<tr><td>ISO 7092</td><td>小外徑</td><td>14 mm</td><td>內六角頭空間不足時</td></tr>
+<tr><td>ISO 7093</td><td>大外徑</td><td>24 mm</td><td>軟材料、長孔、擋住球頭（FS T 10.2.5）</td></tr>
+</table>
+<p>彈簧墊圈（DIN 127）在 FS 不算正鎖緊，而且研究顯示它在預緊後幾乎被壓平、防鬆效果有限，一般不建議使用。</p>
+</section>
+
+<section>
+<h2 id="shim">調整墊片與間隔環</h2>
+<p>加工一定有誤差，與其把每個尺寸都做到 ±0.01，不如<b>留一個可調的地方</b>，用墊片把累積公差吃掉。常見用途：</p>
+<ul>
+<li><b>傘齒輪嚙合位置</b>：齒輪沿軸向移 0.05 mm，背隙和接觸印痕都會變，用 0.05 / 0.1 mm 墊片組調整。</li>
+<li><b>角接觸軸承預壓</b>：調整內外環間隔環的長度差，決定預壓大小。</li>
+<li><b>齒條齒輪中心距</b>：齒條壓塊（yoke）下的墊片調整背隙。</li>
+</ul>
+<p>市售有不鏽鋼、彈簧鋼的成套墊片（如 DIN 988 調整墊圈，厚度 0.1、0.2、0.3、0.5 mm…）。間隔環兩端面要<b>平行</b>並標平行度，否則會把軸承壓歪。</p>
+</section>
+
+<section>
+<h2 id="bushing">襯套（滑動軸承）</h2>
+<p>轉向系統大多是低速擺動（方向盤一秒轉不到一圈），這種情況下襯套常常比滾動軸承更輕、更小、更耐衝擊。選擇時看三個數：表面壓力 p、滑動速度 v、以及兩者乘積 pv。</p>
+<div class="box formula">
+<div class="box-title">襯套的 p、v、pv</div>
+$$ p = \frac{F}{d\,L},\qquad v = \frac{\pi d n}{60\,000},\qquad pv \le (pv)_{allow} $$
+<div class="where">\(F\)：徑向負載 [N]；\(d\)：內徑 [mm]；\(L\)：襯套長度 [mm]；\(n\)：轉速 [rpm]；\(p\) [MPa]；\(v\) [m/s]；\((pv)_{allow}\) 由廠商型錄提供 [MPa·m/s]。擺動運動可用等效平均轉速估算。</div>
+<div class="src">來源：Shigley §12（Journal bearings）邊界潤滑段落；各材料允許值見 SKF、igus 型錄。</div>
+</div>
+<table>
+<tr><th>材料</th><th>特性</th><th>需要潤滑</th><th>適合</th></tr>
+<tr><td>青銅（CuSn8、燒結含油）</td><td>耐壓高、耐磨</td><td>需要或含油</td><td>重負載樞軸</td></tr>
+<tr><td>PTFE 複合（鋼背 + 青銅 + PTFE，如 DU 型）</td><td>摩擦低、免潤滑、薄</td><td>否</td><td>齒條導套、空間小的位置</td></tr>
+<tr><td>工程塑膠（POM、iglidur 等）</td><td>輕、便宜、免潤滑</td><td>否</td><td>低負載、需要輕量</td></tr>
+</table>
+<p>襯套多半用<b>干涉配合壓入座孔</b>（例如座孔 H7、襯套外徑 r6 或依廠商建議），壓入後內徑會縮小。下面的互動圖用厚壁圓筒公式估算縮小量：</p>
+<div data-widget="bushingFit"></div>
+<p>廠商通常會直接給「壓入 H7 座孔後的內徑公差」與建議軸公差（例如軸 f7 或 h9），優先照型錄；自己做的青銅襯套則建議<b>壓入後再鉸孔</b>到尺寸。</p>
+</section>
+
+<section>
+<h2 id="dowel">定位銷、肩部螺栓與扣環</h2>
+<ul>
+<li><b>定位銷（ISO 8734 硬化、ISO 2338 未硬化）</b>：公差 m6。一側孔 H7 過渡偏緊（壓入），另一側 H7 或 F7 讓零件可拆。兩支銷距離越遠，角度定位越準；一支圓銷 + 一支菱形銷可避免過度拘束。</li>
+<li><b>螺栓不是定位銷</b>：螺栓孔一般比螺栓大 0.5–1 mm（ISO 273），零件會在這個範圍內偏移。需要對準就加銷。</li>
+<li><b>肩部螺栓（ISO 7379）</b>：肩部公差 f9 左右，可直接當樞軸用；FS T 10.1.3 有列入關鍵螺栓的允許型式。</li>
+<li><b>扣環（DIN 471 軸用、DIN 472 孔用）</b>：溝槽尺寸要依標準加工，FS T 10.2.3 規定只能在不承受正常行駛負載的位置使用（例如擋住軸承避免竄動）。</li>
+</ul>
+</section>
+
+<section class="checklist box">
+<div class="box-title">設計檢查清單</div>
+<ul>
+<li>鋁件上的每顆螺栓都有墊圈，並檢查表面壓力</li>
+<li>8.8 以上螺栓搭配硬化墊圈（300 HV）</li>
+<li>累積公差有預留墊片調整位置（齒輪嚙合、軸承預壓）</li>
+<li>襯套 p、v、pv 都在型錄允許值內，並用壓入後內徑算間隙</li>
+<li>需要精確定位的接合面使用定位銷，不靠螺栓</li>
+<li>扣環只放在不受力位置</li>
+<li>球頭外側墊圈外徑大於球頭座內徑（FS T 10.2.5）</li>
+</ul>
+</section>
+
+<section class="pitfalls box">
+<div class="box-title">常見錯誤</div>
+<ul>
+<li>襯套內徑照公稱尺寸做，壓入後抱死軸。</li>
+<li>以為螺栓能定位，結果齒輪箱上下蓋錯位、齒輪嚙合不良。</li>
+<li>墊片疊太多片（>3 片），夾緊後彈性變形與壓陷讓預緊力流失。</li>
+<li>兩支定位銷都做緊配合，零件裝不進去或拆不下來。</li>
+<li>扣環拿來承受齒條的軸向推力。</li>
+</ul>
+</section>
+
+<section class="further">
+<h2 id="further">延伸學習</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=hfffsjjsduI" target="_blank" rel="noopener">What are plain bearings?</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://www.youtube.com/watch?v=ltXRQpl0nrk" target="_blank" rel="noopener">4 Types of Common Industrial Plain Bearings (Bushings)</a><span class="tag video">影片</span><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Washer_(hardware)" target="_blank" rel="noopener">Wikipedia：Washer (hardware)</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Plain_bearing" target="_blank" rel="noopener">Wikipedia：Plain bearing</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Dowel" target="_blank" rel="noopener">Wikipedia：Dowel</a><span class="tag">英文</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Retaining_ring" target="_blank" rel="noopener">Wikipedia：Retaining ring</a><span class="tag">英文</span></li>
+</ul>
+</section>
+</article></main>
+<script src="../assets/js/chapters.js"></script>
+<script src="../assets/js/widgets/_registry.js"></script>
+<script src="../assets/js/lib/bolt.js"></script>
+<script src="../assets/js/lib/bushing.js"></script>
+<script src="../assets/js/widgets/ch09.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

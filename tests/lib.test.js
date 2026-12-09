@@ -4,6 +4,7 @@ const assert = require('node:assert');
 const path = require('path');
 global.window = globalThis;
 const L = n => require(path.join(__dirname, '../assets/js/lib', n + '.js'));
+const bushing = L('bushing');
 const gear = L('gear'), fits = L('fits'), shaft = L('shaft'), bearing = L('bearing'), bolt = L('bolt'), steer = L('steer');
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ''} got ${a}, expected ${b}±${tol}`);
 
@@ -102,4 +103,20 @@ test('chapter 4 worked example: T=65 N·m, m=2.5, z=14, b=20 → Ft 3714 N, σ 2
   const Ft = 2 * 65 * 1000 / (2.5 * 14);
   near(Ft, 3714.3, 0.1);
   near(gear.lewisStress({ Ft, b: 20, m: 2.5, Y: gear.lewisY(14) }), 268.2, 0.1);
+});
+
+// ---- thread / joint / bushing (ch09–10) ----
+test('threadDims M8x1.25 matches ISO 724 d2=7.188 d3=6.466', () => {
+  const t = bolt.threadDims(8, 1.25);
+  near(t.d2, 7.188, 1e-3, 'd2'); near(t.d3, 6.466, 1e-3, 'd3'); near(t.H, 1.0825, 1e-3, 'H');
+});
+test('jointLoads: bolt takes C·P, members lose (1−C)·P, separation at Fi/(1−C)', () => {
+  const j = bolt.jointLoads(10000, 4000, 0.25);
+  near(j.Fb, 11000, 1e-9); near(j.Fm, 7000, 1e-9); near(j.Psep, 13333.33, 0.01); assert.strictEqual(j.separated, false);
+  const s = bolt.jointLoads(10000, 20000, 0.25);
+  assert.strictEqual(s.separated, true); near(s.Fm, 0, 1e-9); near(s.Fb, 20000, 1e-9);
+});
+test('pressFit same steel a=10 b=12 c=20 δ=0.02 → p≈21.73 MPa, ID closes ≈0.0142 mm (Shigley 3-57)', () => {
+  const r = bushing.pressFit({ a: 10, b: 12, c: 20, delta: 0.02, Ei: 200000, nui: 0.3, Eo: 200000, nuo: 0.3 });
+  near(r.p, 21.728, 1e-3, 'p'); near(r.idClose, 0.014222, 1e-5, 'idClose');
 });
