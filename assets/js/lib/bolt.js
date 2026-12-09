@@ -20,7 +20,9 @@
     if (P >= Psep) return { Fb: P, Fm: 0, Psep, separated: true };
     return { Fb: Fi + C * P, Fm: Fi - (1 - C) * P, Psep, separated: false };
   }
-  const M = { threadDims, jointLoads, torqueFromPreload, preloadFromTorque, stressArea, proofLoad, jointLoadShare };
+  /** 座面壓力 p = F / [π/4 (dw² − dh²)]，dw 接觸外徑、dh 孔徑 [mm] → MPa */
+  function bearingPressure(F, dw, dh) { return F / (Math.PI / 4 * (dw * dw - dh * dh)); }
+  const M = { bearingPressure, threadDims, jointLoads, torqueFromPreload, preloadFromTorque, stressArea, proofLoad, jointLoadShare };
   (root.SDK = root.SDK || {}).bolt = M;
   if (typeof module !== 'undefined') module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);

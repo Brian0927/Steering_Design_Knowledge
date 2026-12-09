@@ -100,3 +100,16 @@ test('FS rule summaries: T 2.8.9 names stationary steering parts; ch01 free-play
   const ch01 = fs.readFileSync(path.join(__dirname, '../chapters/01-overview.html'), 'utf8');
   assert.ok(ch01.includes('間隙預算、剛性設計（第 2、14 章）'));
 });
+
+test('every h2 section (except 延伸學習) has at least one interactive widget', () => {
+  const dir = path.join(__dirname, '../chapters');
+  const missing = [];
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html'))) {
+    const s = fs.readFileSync(path.join(dir, f), 'utf8');
+    s.split(/(?=<h2 id=")/).slice(1).forEach(part => {
+      const id = part.match(/<h2 id="([^"]+)"/)[1];
+      if (id !== 'further' && !part.includes('data-widget=')) missing.push(f + '#' + id);
+    });
+  }
+  assert.deepStrictEqual(missing, []);
+});

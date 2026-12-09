@@ -12,7 +12,9 @@
   function freePlayDeg(backlashMm, pinionPitchDiam) { return deg(backlashMm / (pinionPitchDiam / 2)); }
   /** 轉彎中心到後軸中心的半徑：外側輪距轉彎中心 L/tan δo，後軸中心再往內 t/2 */
   function turnRadius(outerDeg, wheelbase, track) { return wheelbase / Math.tan(rad(outerDeg)) - track / 2; }
-  const M = { rackTravel, ackermannInner, freePlayDeg, turnRadius };
+  /** 串聯彈簧總剛性 1/k = Σ 1/ki */
+  function seriesStiffness(ks) { return 1 / ks.reduce((a, k) => a + 1 / k, 0); }
+  const M = { seriesStiffness, rackTravel, ackermannInner, freePlayDeg, turnRadius };
   (root.SDK = root.SDK || {}).steer = M;
   if (typeof module !== 'undefined') module.exports = M;
 })(typeof window !== 'undefined' ? window : globalThis);
