@@ -17,6 +17,7 @@
 <section class="concept">
 <h2 id="why">減重要從「選對材料＋放對位置」開始</h2>
 <p>轉向系統的零件小，但數量多、而且離車輛重心不遠；減重的效益主要在<b>總重</b>與<b>轉動慣量</b>（方向盤、轉向柱越輕，手感越靈敏）。但轉向是安全件：減重的前提是<b>強度、剛性（自由間隙與變形，FS T 2.8.4）與疲勞壽命</b>都要夠。</p>
+<div data-widget="inertiaDemo"></div>
 </section>
 
 <section class="concept">
@@ -34,6 +35,7 @@
 <tr><td>POM</td><td>1.41</td><td>65</td><td>2.8</td><td>佳</td><td>—</td><td>襯套、導套、低負載件</td></tr>
 </table>
 <p class="small">典型值整理自 ASM / MatWeb（例：<a href="https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA7075T6" target="_blank" rel="noopener">MatWeb 7075-T6</a>）與 JIS G4051 / G4053。正常化、調質等狀態不同，數值差很多，下單前確認料證。</p>
+<div data-widget="materialCompare"></div>
 </section>
 
 <section>
@@ -63,6 +65,7 @@ $$ \tau_{max} = \frac{16\,T\,D}{\pi\,(D^4 - d^4)} $$
 <li><b>整合零件</b>：兩個零件加螺栓、墊圈、螺帽，合併成一件常常更輕、間隙也更小。</li>
 <li><b>不要過度減重</b>：齒輪箱殼體太薄，負載下變形會讓齒輪中心距改變、背隙增加。</li>
 </ul>
+<div data-widget="hollowShaft"></div>
 </section>
 
 <section class="fsrule">
@@ -72,6 +75,7 @@ $$ \tau_{max} = \frac{16\,T\,D}{\pi\,(D^4 - d^4)} $$
 <li><b>T 10.1.2</b>：關鍵螺栓必須是鋼（見第 9 章），所以不能用鈦或鋁螺栓減重。</li>
 <li><b>T 2.8.10</b>：方向盤到齒條之間的接合必須是機械式且在技術檢查時可見；膠合接合須符合 T 3.2.8。</li>
 </ul>
+<div data-widget="amOrientation"></div>
 </section>
 
 <section>
@@ -82,6 +86,7 @@ $$ \tau_{max} = \frac{16\,T\,D}{\pi\,(D^4 - d^4)} $$
 <li><b>咬死（galling）</b>：不鏽鋼對不鏽鋼、鈦對鈦的螺紋容易咬死，要上防咬劑。</li>
 <li><b>疲勞</b>：鋁沒有明確的疲勞極限，轉向件反覆受力，設計應力要比降伏強度低很多。</li>
 </ul>
+<div data-widget="thermalFit"></div>
 </section>
 
 <section class="checklist box">
@@ -123,6 +128,9 @@ $$ \tau_{max} = \frac{16\,T\,D}{\pi\,(D^4 - d^4)} $$
 <script src="../assets/js/widgets/_registry.js"></script>
 <script src="../assets/js/lib/materials.js"></script>
 <script src="../assets/js/widgets/ch13.js"></script>
+<script src="../assets/js/lib/fits.js"></script>
+<script src="../assets/js/lib/steer.js"></script>
+<script src="../assets/js/widgets/x13_15.js"></script>
 <script src="../assets/js/search-index.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
