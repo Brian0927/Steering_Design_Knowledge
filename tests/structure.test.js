@@ -1,0 +1,76 @@
+// 結構測試：每章必要區塊、widget 註冊、相對連結、外部連結數、widget 數下限
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+global.window = {};
+require(path.join(ROOT, 'assets/js/chapters.js'));
+const CH = global.window.SDK_CHAPTERS;
+const KEY = [2, 4, 5, 6, 7, 8, 9];
+const REQUIRED = ['concept', 'formula', 'checklist', 'pitfalls', 'further'];
+
+function registeredWidgets() {
+  const dir = path.join(ROOT, 'assets/js/widgets');
+  const names = new Set();
+  for (const f of fs.readdirSync(dir)) {
+    const src = fs.readFileSync(path.join(dir, f), 'utf8');
+    for (const m of src.matchAll(/registerWidget\(\s*['"]([\w-]+)['"]/g)) names.add(m[1]);
+  }
+  return names;
+}
+
+test('chapters registry has 16 entries numbered 0..15', () => {
+  assert.strictEqual(CH.length, 16);
+  CH.forEach((c, i) => assert.strictEqual(c.n, i));
+});
+
+const ready = () => CH.filter(c => c.status !== 'todo');
+
+test('every ready page exists', () => {
+  for (const c of ready()) assert.ok(fs.existsSync(path.join(ROOT, c.file)), c.file);
+});
+
+test('every ready chapter (n>0) has the five required sections', () => {
+  for (const c of ready().filter(c => c.n > 0)) {
+    const html = fs.readFileSync(path.join(ROOT, c.file), 'utf8');
+    for (const cls of REQUIRED) assert.match(html, new RegExp(`class="[^"]*\\b${cls}\\b`), `${c.file} missing .${cls}`);
+  }
+});
+
+test('every data-widget name is registered', () => {
+  const names = registeredWidgets();
+  for (const c of ready()) {
+    const html = fs.readFileSync(path.join(ROOT, c.file), 'utf8');
+    for (const m of html.matchAll(/data-widget="([\w-]+)"/g)) assert.ok(names.has(m[1]), `${c.file}: ${m[1]}`);
+  }
+});
+
+test('relative links and scripts resolve', () => {
+  for (const c of ready()) {
+    const html = fs.readFileSync(path.join(ROOT, c.file), 'utf8');
+    const base = path.dirname(path.join(ROOT, c.file));
+    for (const m of html.matchAll(/(?:href|src)="([^"#:]+)(?:#[^"]*)?"/g)) {
+      if (!m[1]) continue;
+      assert.ok(fs.existsSync(path.join(base, m[1])), `${c.file} -> ${m[1]}`);
+    }
+  }
+});
+
+test('further-reading has >=2 external links per chapter', () => {
+  for (const c of ready().filter(c => c.n > 0)) {
+    const html = fs.readFileSync(path.join(ROOT, c.file), 'utf8');
+    const sec = html.split('class="further')[1] || '';
+    const n = (sec.match(/href="https?:\/\//g) || []).length;
+    assert.ok(n >= 2, `${c.file} has ${n}`);
+  }
+});
+
+test('widget count meets minimum (key chapters >=3, others >=1)', () => {
+  for (const c of ready()) {
+    const html = fs.readFileSync(path.join(ROOT, c.file), 'utf8');
+    const n = (html.match(/data-widget="/g) || []).length;
+    const min = KEY.includes(c.n) ? 3 : 1;
+    assert.ok(n >= min, `${c.file} has ${n} widgets, needs ${min}`);
+  }
+});
